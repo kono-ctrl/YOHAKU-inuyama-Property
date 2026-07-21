@@ -1,0 +1,1 @@
+# YOHAKU-inuyama-Property
