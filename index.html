@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YOHAKU inuyama｜民泊賃料と出口戦略 ダッシュボード（社内用）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1a1a1a; --gold:#c19534; --gold-d:#9a7626; --soft:#faf6ec;
@@ -222,6 +222,13 @@ footer .fnote{font-size:11px;color:var(--mut);margin-top:8px;letter-spacing:.15e
   .in .hbar .tr i,.hbar .tr i{width:var(--w);transition:none;}
   @page{size:A4 portrait;margin:12mm 11mm;}
 }
+
+/* ===== 明朝コンボ: 見出し＝しっぽり明朝／数字・本文＝ゴシック維持 ===== */
+.hero h1,.sec-h h2,.ccard .ct,.exit .xt,.persona .pn{font-family:'Shippori Mincho','Noto Serif JP','Yu Mincho',serif;}
+.hero h1{font-weight:700;letter-spacing:.045em;}
+.hero h1 .en{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.42em;font-size:16px;}
+.hero .lead{font-family:'Shippori Mincho',serif;letter-spacing:.06em;}
+.sec-h h2{font-weight:700;letter-spacing:.03em;}
 </style>
 </head>
 <body data-palette="#2e5fa8,#9a7626,#b0475a">
