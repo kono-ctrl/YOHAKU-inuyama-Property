@@ -4,375 +4,743 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YOHAKU inuyama（犬山）民泊賃料と出口戦略の整理（社内用）</title>
+<title>YOHAKU inuyama｜民泊賃料と出口戦略 ダッシュボード（社内用）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1a1a1a;
-    --gold:#c19534;
-    --gold-dark:#9a7626;
-    --line:#1a1a1a;
-    --bg:#ffffff;
-    --soft:#faf6ec;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  body{
-    font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
-    color:var(--ink);background:var(--bg);
-    font-size:10.5pt;line-height:1.75;
-  }
-  .num{font-family:'Montserrat','Noto Sans JP',sans-serif;font-weight:600;}
-  .sheet{max-width:210mm;margin:0 auto;padding:14mm 16mm 10mm;}
+:root{
+  --ink:#1a1a1a; --gold:#c19534; --gold-d:#9a7626; --soft:#faf6ec;
+  --line:#e6dfc9; --mut:#6b6555; --red:#b0475a; --blue:#2e5fa8;
+  --bg:#fbfaf6; --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15px;}
+.num{font-family:'Montserrat','Noto Sans JP',sans-serif;font-weight:700;}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px;}
+b{font-weight:700;}
+.small{font-size:12.5px;color:var(--mut);}
 
-  /* 印刷ボタン */
-  .print-btn{
-    position:fixed;top:16px;right:16px;z-index:99;
-    background:var(--gold);color:#fff;border:none;cursor:pointer;
-    font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:14px;
-    padding:10px 18px;border-radius:24px;box-shadow:0 3px 10px rgba(0,0,0,.25);
-  }
-  .print-btn:hover{background:var(--gold-dark);}
+/* ===== 印刷ボタン ===== */
+.print-btn{position:fixed;top:14px;right:16px;z-index:999;background:var(--gold);color:#fff;border:none;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:24px;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+.print-btn:hover{background:var(--gold-d);}
 
-  /* ヘッダー部 */
-  .secret{
-    display:inline-block;border:2pt solid var(--ink);
-    font-weight:900;font-size:9.5pt;letter-spacing:.2em;
-    padding:1px 10px;margin-bottom:8px;
-  }
-  h1{
-    font-size:17pt;font-weight:900;line-height:1.4;
-    border-bottom:2.5pt solid var(--ink);padding-bottom:6px;margin-bottom:4px;
-  }
-  .docmeta{font-size:8.5pt;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px;}
+/* ===== ヒーロー ===== */
+.hero{background:linear-gradient(135deg,#17140f 0%,#262016 60%,#2e2717 100%);color:#fff;padding:52px 0 108px;}
+.secret{display:inline-block;border:2px solid #fff;font-weight:900;font-size:12px;letter-spacing:.25em;padding:2px 14px;margin-bottom:16px;}
+.hero h1{font-size:34px;font-weight:900;line-height:1.35;letter-spacing:.01em;}
+.hero h1 .en{font-family:'Montserrat',sans-serif;color:var(--gold);display:block;font-size:15px;font-weight:600;letter-spacing:.3em;margin-bottom:6px;}
+.hero .lead{margin-top:10px;font-size:15px;color:#d8d2c2;}
+.hero .docmeta{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:12.5px;color:#b6ae99;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;}
 
-  h2{
-    font-size:12pt;font-weight:900;margin:18px 0 8px;
-    padding-left:10px;border-left:5px solid var(--gold);
-    break-after:avoid;
-  }
-  h2 .tag{
-    display:inline-block;font-size:8pt;font-weight:700;vertical-align:2px;
-    border:1pt solid var(--ink);padding:0 6px;margin-left:8px;letter-spacing:.1em;
-  }
-  p{margin-bottom:6px;}
-  .avoid{break-inside:avoid;}
+/* ===== 結論カード ===== */
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-64px;}
+.ccard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:14px;
+  padding:20px 20px 16px;box-shadow:0 10px 30px rgba(26,26,26,.10);}
+.ccard .cno{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.2em;}
+.ccard .ct{font-size:19px;font-weight:900;margin:4px 0 6px;line-height:1.45;}
+.ccard p{font-size:12.8px;color:var(--mut);}
 
-  /* 結論ボックス */
-  .conclusion{
-    border:2pt solid var(--ink);background:var(--soft);
-    padding:10px 14px;break-inside:avoid;
-  }
-  .conclusion ol{margin-left:1.4em;}
-  .conclusion li{font-weight:700;margin:2px 0;}
-  .conclusion li small{font-weight:400;display:block;}
+/* ===== KPI ===== */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;text-align:left;}
+.kpi .kt{font-size:11.5px;color:var(--mut);font-weight:700;letter-spacing:.04em;}
+.kpi .kv{font-family:'Montserrat','Noto Sans JP',sans-serif;font-weight:800;font-size:27px;line-height:1.2;margin-top:4px;}
+.kpi .kv small{font-size:13px;font-weight:700;}
+.kpi .ks{font-size:11px;color:var(--mut);margin-top:2px;}
+.kv.gold{color:var(--gold-d);} .kv.red{color:var(--red);} .kv.blue{color:var(--blue);}
 
-  /* 座組図 */
-  .scheme{display:flex;gap:8px;margin:8px 0;break-inside:avoid;}
-  .scheme .box{
-    flex:1;border:1pt solid var(--ink);text-align:center;padding:8px 4px;
-  }
-  .scheme .box b{display:block;font-size:11pt;}
-  .scheme .box span{font-size:8.5pt;}
-  .holding{
-    border:1.5pt solid var(--gold);background:var(--soft);text-align:center;
-    padding:5px;font-weight:700;margin-bottom:0;break-inside:avoid;
-  }
+/* ===== セクション共通 ===== */
+.sec{margin:58px 0 0;}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+.sec-no{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--gold);font-size:14px;letter-spacing:.15em;white-space:nowrap;}
+.sec-h h2{font-size:22px;font-weight:900;line-height:1.4;}
+.sec-h .tag{font-size:11px;font-weight:700;border:1px solid var(--ink);padding:0 8px;letter-spacing:.1em;white-space:nowrap;align-self:center;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(26,26,26,.04);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.note{border-left:4px solid var(--gold);background:var(--soft);padding:12px 16px;font-size:13px;margin-top:14px;border-radius:0 10px 10px 0;}
+.note b{color:var(--gold-d);}
+ul.tight{margin-left:1.3em;} ul.tight li{margin:4px 0;font-size:13.5px;}
 
-  table{
-    width:100%;border-collapse:collapse;margin:8px 0;
-    break-inside:avoid;font-size:9.5pt;
-  }
-  th,td{border:.75pt solid var(--ink);padding:5px 8px;vertical-align:top;}
-  th{background:var(--ink);color:#fff;font-weight:700;text-align:center;}
-  td.c{text-align:center;}
-  td.r{text-align:right;}
-  tr.hl td{background:var(--soft);font-weight:700;}
-  .small{font-size:8.5pt;}
+/* ===== 座組図 ===== */
+.hd-band{background:var(--ink);color:#fff;text-align:center;font-weight:900;font-size:16px;padding:10px;border-radius:10px;letter-spacing:.06em;}
+.hd-band small{color:var(--gold);font-weight:700;margin-left:10px;letter-spacing:.1em;}
+.scheme{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+.co{border:1.5px solid var(--ink);border-radius:12px;padding:14px;text-align:center;background:#fff;}
+.co .cn{font-size:17px;font-weight:900;}
+.co .cr{font-size:12px;color:var(--mut);margin-top:2px;}
+.co .cv{margin-top:8px;font-size:12.5px;background:var(--soft);border-radius:8px;padding:5px 8px;}
+.flow{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 4px;flex-wrap:wrap;}
+.flow .fbox{border:1.5px solid var(--gold);background:var(--soft);border-radius:24px;padding:6px 18px;font-weight:700;font-size:13.5px;}
+.flow .fa{font-size:22px;color:var(--gold-d);font-weight:900;}
+.badge-line{display:flex;justify-content:center;margin-top:12px;}
+.big-badge{background:var(--soft);border:2px solid var(--gold);border-radius:12px;padding:10px 22px;font-weight:900;font-size:15.5px;text-align:center;}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.chip{border:1.5px solid var(--ink);border-radius:24px;padding:5px 16px;font-weight:700;font-size:13px;background:#fff;}
+.chip b{color:var(--gold-d);font-family:'Montserrat','Noto Sans JP',sans-serif;margin-right:4px;}
 
-  .note{
-    border-left:3px solid var(--gold);background:var(--soft);
-    padding:7px 12px;font-size:9.5pt;margin:8px 0;break-inside:avoid;
-  }
-  .note b{color:var(--gold-dark);}
+/* ===== 事実カード・バー ===== */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.fact{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13px;}
+.fact .fh{font-weight:900;font-size:12.5px;color:var(--gold-d);letter-spacing:.05em;}
+.hbar{margin:10px 0 2px;}
+.hbar .hl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;}
+.hbar .tr{background:#efe9d8;border-radius:6px;height:22px;position:relative;overflow:hidden;}
+.hbar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px 4px 4px 6px;transition:width 1s cubic-bezier(.2,.7,.3,1);}
+.in .hbar .tr i{width:var(--w);}
+.thline{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--red);}
+.hbar .seg{position:absolute;top:0;bottom:0;background:#a8996b;border-radius:4px;}
+.vgap{height:14px;}
 
-  ul.tight{margin-left:1.4em;}
-  ul.tight li{margin:2px 0;}
+/* ===== 出口 A/B/C ===== */
+.exit{border-radius:14px;padding:18px;position:relative;background:#fff;border:1.5px solid var(--line);}
+.exit.win{border:2.5px solid var(--gold);box-shadow:0 8px 24px rgba(193,149,52,.18);}
+.exit .xbadge{position:absolute;top:-13px;left:16px;font-size:12px;font-weight:900;padding:2px 14px;border-radius:14px;letter-spacing:.1em;}
+.exit.win .xbadge{background:var(--gold);color:#fff;}
+.exit.no .xbadge{background:#8a8578;color:#fff;}
+.exit.alt .xbadge{background:#fff;border:1.5px solid var(--ink);}
+.exit .xt{font-size:17px;font-weight:900;margin:4px 0 2px;}
+.exit .xs{font-size:12.5px;color:var(--mut);margin-bottom:8px;}
+.exit ul{margin-left:1.2em;font-size:12.8px;} .exit li{margin:3px 0;}
+.exit.no{background:#f6f4ef;color:#5c5749;}
 
-  /* フッター（ロゴのみ） */
-  footer{
-    margin-top:30px;padding-top:14px;
-    display:flex;justify-content:center;align-items:center;
-  }
-  footer img{height:34px;max-width:100%;}
+/* ===== チャート ===== */
+.chart-card{position:relative;}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;margin:4px 0 8px;font-weight:700;}
+.legend .li{display:flex;align-items:center;gap:6px;}
+.legend .li small{font-weight:400;color:var(--mut);}
+#sellChart{width:100%;height:auto;display:block;}
+.ctip{position:absolute;pointer-events:none;background:#fff;border:1.5px solid var(--ink);border-radius:10px;
+  padding:8px 12px;font-size:12px;line-height:1.6;box-shadow:0 6px 18px rgba(0,0,0,.15);display:none;z-index:5;min-width:168px;}
+.ctip .ty{font-weight:900;border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:2px;}
+.ctip .tr2{display:flex;justify-content:space-between;gap:12px;}
+.ctip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;}
 
-  @media print{
-    .print-btn{display:none;}
-    body{font-size:9.8pt;}
-    .sheet{max-width:none;padding:0;}
-    @page{size:A4 portrait;margin:13mm 14mm;}
-  }
+table.mini{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;}
+table.mini th,table.mini td{border:1px solid var(--line);padding:5px 8px;}
+table.mini th{background:var(--soft);font-weight:700;text-align:center;}
+table.mini td.r{text-align:right;font-family:'Montserrat','Noto Sans JP',sans-serif;}
+table.mini tr.hl td{background:var(--soft);font-weight:700;}
+
+/* ===== タイムライン ===== */
+.tl{display:flex;margin-top:18px;}
+.tl .tstep{flex:1;position:relative;text-align:center;padding-top:34px;}
+.tl .tstep::before{content:"";position:absolute;top:12px;left:50%;width:100%;height:3px;background:var(--line);}
+.tl .tstep:last-child::before{display:none;}
+.tl .tdot{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;
+  background:#fff;border:4px solid var(--gold);z-index:1;}
+.tl .tstep.big .tdot{width:24px;height:24px;top:1px;background:var(--gold);}
+.tl .ty2{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;}
+.tl .tt{font-size:11.5px;color:var(--mut);line-height:1.5;padding:0 6px;}
+
+/* ===== ペルソナ ===== */
+.persona{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff;}
+.persona.win{border-color:var(--gold);border-width:2.5px;}
+.persona .pi{font-size:30px;line-height:1;}
+.persona .pn{font-weight:900;font-size:15.5px;margin:6px 0 2px;}
+.persona .pb{display:inline-block;font-size:10.5px;font-weight:900;padding:1px 10px;border-radius:12px;margin-left:6px;vertical-align:2px;}
+.persona.win .pb{background:var(--gold);color:#fff;}
+.persona.no .pb{background:#8a8578;color:#fff;}
+.persona.alt .pb{border:1px solid var(--ink);}
+.persona dl{font-size:12.3px;margin-top:8px;}
+.persona dt{font-weight:900;color:var(--gold-d);font-size:11.5px;letter-spacing:.06em;margin-top:8px;}
+.persona dd{margin:0;}
+
+/* ===== 渡せない/源泉 ===== */
+.nglist li,.oklist li{list-style:none;position:relative;padding-left:26px;margin:8px 0;font-size:13px;}
+.nglist li::before{content:"✕";position:absolute;left:0;top:0;font-weight:900;color:var(--red);}
+.oklist li::before{content:"◎";position:absolute;left:0;top:0;font-weight:900;color:var(--gold-d);}
+
+/* ===== 賃料スケール ===== */
+.scale-wrap{padding:34px 10px 6px;}
+.scale{position:relative;height:12px;background:linear-gradient(90deg,#efe9d8,#e7dfc5);border-radius:6px;}
+.scale .band{position:absolute;top:0;bottom:0;background:#d9cfae;border-radius:6px;}
+.scale .mk{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);}
+.scale .mk.star{width:26px;height:26px;border:5px solid var(--gold);box-shadow:0 0 0 5px rgba(193,149,52,.2);}
+.scale .lbl{position:absolute;transform:translateX(-50%);text-align:center;font-size:11.5px;line-height:1.45;white-space:nowrap;}
+.scale .lbl.up{bottom:22px;} .scale .lbl.dn{top:22px;}
+.scale .lbl b{display:block;font-size:13px;}
+
+/* ===== 賃料4案 ===== */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch;}
+.plan{border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;background:#fff;position:relative;display:flex;flex-direction:column;}
+.plan.win{border:3px solid var(--gold);box-shadow:0 10px 26px rgba(193,149,52,.20);transform:scale(1.03);}
+.plan .pbdg{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;
+  font-size:11.5px;font-weight:900;padding:2px 16px;border-radius:14px;letter-spacing:.15em;white-space:nowrap;}
+.plan .pv{font-family:'Montserrat','Noto Sans JP',sans-serif;font-weight:800;font-size:26px;text-align:center;margin:6px 0 0;}
+.plan .pv small{font-size:12px;font-weight:700;}
+.plan .pt{text-align:center;font-size:11.5px;color:var(--mut);margin-bottom:8px;}
+.plan .pm{text-align:center;background:var(--soft);border-radius:8px;padding:5px;font-size:12.5px;font-weight:700;margin-bottom:8px;}
+.plan .pm b.neg{color:var(--red);} .plan .pm b.zero{color:var(--mut);}
+.plan ul{margin-left:1.1em;font-size:11.8px;color:#4a463c;} .plan li{margin:3px 0;}
+.plan.dim{background:#f6f4ef;color:#6b6555;}
+
+/* ===== アジェンダ ===== */
+.agenda{counter-reset:ag;}
+.agenda li{list-style:none;position:relative;padding:10px 14px 10px 52px;border-bottom:1px dashed var(--line);font-size:13.5px;}
+.agenda li:last-child{border-bottom:none;}
+.agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:8px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);font-family:'Montserrat',sans-serif;
+  font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
+
+/* ===== フッター ===== */
+footer{margin:70px 0 30px;text-align:center;}
+footer img{height:34px;max-width:100%;}
+footer .fnote{font-size:11px;color:var(--mut);margin-top:8px;letter-spacing:.15em;}
+
+/* ===== reveal ===== */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in{opacity:1;transform:none;}
+
+/* ===== レスポンシブ ===== */
+@media(max-width:980px){
+  .kpis{grid-template-columns:repeat(3,1fr);}
+  .concl,.grid3,.plans{grid-template-columns:1fr 1fr;}
+  .plan.win{transform:none;}
+}
+@media(max-width:640px){
+  .hero h1{font-size:25px;}
+  .kpis,.concl,.grid2,.grid3,.plans,.scheme,.facts{grid-template-columns:1fr;}
+  .tl{flex-wrap:wrap;} .tl .tstep{flex:1 1 33%;}
+  .scale .lbl{font-size:10px;}
+}
+
+/* ===== 印刷（A4） ===== */
+@media print{
+  .print-btn,.ctip{display:none!important;}
+  body{background:#fff;font-size:10pt;}
+  .hero{background:#fff;color:var(--ink);padding:6mm 0 4mm;border-bottom:2.5pt solid var(--ink);}
+  .hero .lead,.hero .docmeta{color:var(--mut);}
+  .secret{border-color:var(--ink);}
+  .hero h1 .en{color:var(--gold-d);}
+  .concl{margin-top:6mm;}
+  .card,.exit,.persona,.plan,.ccard,.kpi{box-shadow:none;break-inside:avoid;}
+  .sec{margin:9mm 0 0;break-inside:avoid;}
+  .rv{opacity:1;transform:none;}
+  .in .hbar .tr i,.hbar .tr i{width:var(--w);transition:none;}
+  @page{size:A4 portrait;margin:12mm 11mm;}
+}
 </style>
 </head>
-<body>
+<body data-palette="#2e5fa8,#9a7626,#b0475a">
 <button class="print-btn" onclick="window.print()">🖨 PDF印刷</button>
-<div class="sheet">
-  <h1>YOHAKU inuyama（犬山）　民泊賃料と出口戦略の整理</h1>
-  <div class="docmeta">
-    <span>宛先：浦志さん・米田さん・齋藤さん</span>
-    <span>作成：不動産チーム（ラ・カーサ）</span>
-    <span>作成日：<span class="num">2026-07-21</span>（v2＝賃料・売却時期をチーム内の実務検討で更新）</span>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="secret">社外秘・グループ内限り</span>
+    <h1><span class="en">YOHAKU inuyama — STRATEGY DASHBOARD</span>YOHAKU inuyama（犬山）<br>民泊賃料と出口戦略の整理</h1>
+    <p class="lead">一日一組限定の一棟貸し民泊 ／ 実需売却を本線に、賃料と売り時を1枚で判断する</p>
+    <div class="docmeta">
+      <span>宛先：浦志さん・米田さん・齋藤さん</span>
+      <span>作成：不動産チーム（ラ・カーサ）</span>
+      <span>作成日：<span class="num">2026-07-21</span>（v2＝賃料・売却時期をチーム内の実務検討で更新）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 結論3枚 ============ -->
+  <div class="concl">
+    <div class="ccard rv">
+      <div class="cno">CONCLUSION 01</div>
+      <div class="ct">🏠 出口は「実需売却」<br>運用は基本<span class="num">5</span>年</div>
+      <p><b>2031年6月以降に売却判断</b>。投資物件（オーナーチェンジ）としての売却は行わない。民泊収入と実績を積みながら追い風を待ち、年1回の定点観測で回収ラインを明確に超えたら前倒し協議。</p>
+    </div>
+    <div class="ccard rv">
+      <div class="cno">CONCLUSION 02</div>
+      <div class="ct">💴 賃料は完全固定<br><span class="num">12</span>万円／月に一本化</div>
+      <p>売上連動は採らない（毎月の請求事務・変動型契約の負担）。相場の約1.4倍＝<b>「民泊事業用の転貸」の算定根拠を契約書に明記し税理士確認</b>。実績の反映は年1回の固定額見直しで。</p>
+    </div>
+    <div class="ccard rv">
+      <div class="cno">CONCLUSION 03</div>
+      <div class="ct">📄 契約は定期借家等へ<br>売却の窓を塞がない</div>
+      <p>売却時に解約できる形（定期借家等）へ切り替え、<b>「空室渡し・即入居可」</b>で実需売却を再起動できる状態を保つ。変動条項のない通常の固定賃貸借とする。</p>
+    </div>
   </div>
 
-  <div class="conclusion">
-    <ol>
-      <li>出口は「実需売却（住まいとして売る）」を軸とし、運用は<b>基本5年（2031年6月以降に売却判断）</b>とする。賃料利回り型の投資物件（オーナーチェンジ）としての売却は行わない
-        <small>周辺建売の売出帯は<span class="num">3,500〜4,000</span>万円・犬山エリアに5,000万円の購入層は薄く、今すぐの売却では連結原価3,948万円に届かない公算が大きい。当初構想どおり<b>民泊の収入と実績を積みながら追い風（資材高騰）を待ち、回収ラインに乗ったら売る</b>（中位シナリオで4年目に回収ライン超え＝2-2）。年1回の定点観測で実勢が回収ラインを明確に超えた場合は前倒し売却を協議できる形を残す。実績が設計値に乗れば民泊仕様＋ノウハウ付き売却も選択肢（2-2）</small></li>
-      <li>賃料は「<b>完全固定 <span class="num">12</span>万円／月</b>」に一本化する（売上連動は採らない）
-        <small>毎月の請求事務・変動型契約の運用負担を踏まえ、チーム内の実務検討で一本化（16万円 → 固定9万円＋売上連動 → <b>完全固定12万円</b>と収斂）。相場（7.8〜8.9万円）の約1.4倍となるため「民泊事業用の転貸」としての算定根拠を契約書に明記し税理士確認。実績の反映は<b>年1回の固定額見直し</b>で行う</small></li>
-      <li>契約は売却時に解約できる形（定期借家等）へ切り替え、実需売却の窓を塞がない（変動条項のない通常の固定賃貸借とする）</li>
-    </ol>
+  <!-- ============ KPI ============ -->
+  <div class="kpis rv">
+    <div class="kpi"><div class="kt">連結投下原価</div><div class="kv"><span class="cnt" data-v="3948">0</span><small>万円</small></div><div class="ks">建物3,048＋土地900</div></div>
+    <div class="kpi"><div class="kt">実需販売価格（広告）</div><div class="kv"><span class="cnt" data-v="5189">0</span><small>万円</small></div><div class="ks">値引後5,079万円</div></div>
+    <div class="kpi"><div class="kt">周辺売出帯</div><div class="kv"><small>3,500〜</small>4,000<small>万円</small></div><div class="ks">売出ベース・成約実勢は要確認</div></div>
+    <div class="kpi"><div class="kt">稼働実績（1ヶ月目）</div><div class="kv blue"><span class="cnt" data-v="30">0</span><small>%</small></div><div class="ks">9泊／月・粗利10〜11万円</div></div>
+    <div class="kpi"><div class="kt">推奨賃料</div><div class="kv gold"><span class="cnt" data-v="12">0</span><small>万円/月</small></div><div class="ks">完全固定・年1回見直し</div></div>
+    <div class="kpi"><div class="kt">売却判断</div><div class="kv"><span class="cnt" data-v="2031">0</span><small>年6月〜</small></div><div class="ks">基本5年運用ののち</div></div>
   </div>
 
-  <h2>0. 大前提 — 本件はすべて1.5ホールディングスの内製<span class="tag">事実</span></h2>
-  <p class="holding">1.5ホールディングス（連結）</p>
-  <div class="scheme">
-    <div class="box"><b>熊沢建設</b><span>土地保有／清掃・管理受託</span></div>
-    <div class="box"><b>ラ・カーサ</b><span>建物建築・建物保有<br>（賃料の受取側）</span></div>
-    <div class="box"><b>イチテンゴ</b><span>民泊運営（住宅宿泊事業法）<br>（賃料の支払側）</span></div>
-  </div>
-  <div class="note">
-    <p style="margin-bottom:4px;"><b>賃料はグループ内の付け替え</b> — いくらに設定しても連結の損益は1円も変わらない（どの会社の財布に利益を置くかという内部振替）。</p>
-    <ul class="tight">
-      <li>だから賃料の決め手は利回りの死守ではなく <b>(1)税務の床 (2)出口戦略 (3)各社単体決算の見え方</b> の3つ（実質的な外部制約は税務のみ）</li>
-      <li>イチテンゴ単体の「月<span class="num">8</span>万円の赤字」は内部家賃が作る赤字。グループ全体が毎月8万円失っているわけではない</li>
-      <li>連結で外部に流出するのはOTA手数料・光熱費・消耗品等のみ（清掃費も熊沢に残る）</li>
-      <li>実績粗利<span class="num">10〜11</span>万円／月なら、<b>民泊運営は空き家維持より連結で毎月プラス</b>＝事業継続自体は合理的</li>
-    </ul>
-  </div>
+  <!-- ============ 0. 座組 ============ -->
+  <section class="sec" id="s0">
+    <div class="sec-h"><span class="sec-no">SECTION 0</span><h2>大前提 — 本件はすべて1.5ホールディングスの内製</h2><span class="tag">事実</span></div>
+    <div class="card rv">
+      <div class="hd-band">1.5ホールディングス<small>（連結）</small></div>
+      <div class="scheme">
+        <div class="co"><div class="cn">熊沢建設</div><div class="cr">土地保有／清掃・管理受託</div><div class="cv">土地 <b class="num">900</b>万円</div></div>
+        <div class="co"><div class="cn">ラ・カーサ</div><div class="cr">建物建築・建物保有（賃料の受取側）</div><div class="cv">建物 <b class="num">3,048</b>万円</div></div>
+        <div class="co"><div class="cn">イチテンゴ</div><div class="cr">民泊運営・住宅宿泊事業法（賃料の支払側）</div><div class="cv">YOHAKU inuyama 運営</div></div>
+      </div>
+      <div class="flow">
+        <span class="fbox">イチテンゴ</span><span class="fa">→</span>
+        <span class="fbox" style="background:#fff;">内部家賃 <b class="num">12</b>万円／月</span>
+        <span class="fa">→</span><span class="fbox">ラ・カーサ</span>
+      </div>
+      <div class="badge-line"><div class="big-badge">賃料はグループ内の付け替え ＝ いくらに設定しても<u>連結の損益は1円も変わらない</u></div></div>
+      <div class="chips">
+        <span class="chip"><b>賃料の決め手 1</b>税務の床</span>
+        <span class="chip"><b>2</b>出口戦略</span>
+        <span class="chip"><b>3</b>各社単体決算の見え方</span>
+        <span class="chip" style="border-style:dashed;">実質的な外部制約は税務のみ</span>
+      </div>
+      <div class="note">
+        <ul class="tight">
+          <li>イチテンゴ単体の「月<b class="num">8</b>万円の赤字」は内部家賃が作る赤字。グループ全体が毎月8万円失っているわけではない</li>
+          <li>連結で外部に流出するのはOTA手数料・光熱費・消耗品等のみ（清掃費も熊沢に残る）</li>
+          <li>実績粗利<b class="num">10〜11</b>万円／月なら、<b>民泊運営は空き家維持より連結で毎月プラス</b>＝事業継続自体は合理的</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <h2>1. 数字の前提<span class="tag">事実</span></h2>
-  <table>
-    <tr><th style="width:38%">項目</th><th>数値</th><th>出どころ</th></tr>
-    <tr><td>連結投下原価（総原価）</td><td class="r"><span class="num">3,948</span>万円<br><span class="small">（建物側 約3,048万円＝ラ・カーサ／土地 約900万円＝熊沢）</span></td><td class="small">タイトルハウス予算（6/5計画）</td></tr>
-    <tr><td>実需の販売価格（広告表示）</td><td class="r"><span class="num">5,189</span>万円（値引き後 <span class="num">5,079</span>万円）<br><span class="small">フルオーダー注文住宅として<b>品質見合いの適正価格という当社認識</b>（周辺建売とは一線を画す）</span></td><td class="small">同上</td></tr>
-    <tr><td>周辺売出価格の参考帯</td><td class="r"><span class="num">3,500〜4,000</span>万円<br><span class="small">当社が5,189万円で売り出していた当時に周辺の建売業者が売り出していた価格帯（面積は異なる・敷地は当物件より広い）。<b>売出価格であり成約ベースの実勢ではない＝成約事例の確認が必要</b>。当物件はフルオーダーの注文住宅でこの帯の建物とは一線を画す＝課題は価格の妥当性ではなく、<b>犬山エリアに5,000万円の購入層が薄く「その価格を払える買い手に届いていない」こと</b>（当時の広告は名古屋圏の5,000万円層向け・特急アクセス訴求だったが約1年成約に至らず）。資材高騰で新築価格は上昇傾向＝追い風</span></td><td class="small">不動産チーム<br>（当時の周辺売出事例）</td></tr>
-    <tr><td>経緯</td><td colspan="2" class="small">新築戸建てとして販売も約1年成約に至らず → 民泊（新法届出）へ転用、運営開始1ヶ月</td></tr>
-    <tr><td>民泊の掲載</td><td colspan="2" class="small">「YOHAKU inuyama」＝一日一組限定の一棟貸し（最大5名）・犬山城下町/犬山駅 徒歩圏。チャネルは Vacation STAY（楽天）</td></tr>
-    <tr><td>イチテンゴ固定費</td><td class="r"><span class="num">187,500</span>円／月（光熱費別）<br><span class="small">うち家賃＋委託費が約8割</span></td><td class="small">齋藤さん 7/1報告</td></tr>
-    <tr><td>運営実績（1ヶ月目）</td><td class="r">稼働30%＝<span class="num">9</span>泊／月 → 粗利<span class="num">10〜11</span>万円<br><span class="small">＝1泊あたり粗利 約1.2万円 → 月次 ▲約8万円</span></td><td class="small">同上</td></tr>
-    <tr><td>料金設計値</td><td class="r"><span class="num">10</span>泊で売上<span class="num">33.3</span>万円・粗利<span class="num">25.8</span>万円<br><span class="small">＝1泊あたり粗利 約2.6万円（実績と2倍超の乖離）</span></td><td class="small">シミュレーションExcel</td></tr>
-    <tr><td>犬山駅近辺の戸建て賃貸相場</td><td class="r">2LDK〜3DK 約<span class="num">7.8</span>万円／3LDK以上 約<span class="num">8.9</span>万円／実績平均 約<span class="num">8.3</span>万円</td><td class="small">齋藤さん調べ</td></tr>
-  </table>
+  <!-- ============ 1. 数字の前提 ============ -->
+  <section class="sec" id="s1">
+    <div class="sec-h"><span class="sec-no">SECTION 1</span><h2>数字の前提</h2><span class="tag">事実</span></div>
+    <div class="grid2">
+      <div class="card rv">
+        <b style="font-size:14.5px;">💰 価格の位置関係 — 回収ライン<span class="num">3,948</span>万円を超えるか（万円）</b>
+        <div style="margin-top:14px;">
+          <div class="hbar">
+            <div class="hl"><span>広告価格<span class="small">（フルオーダー注文住宅の適正価格＝当社認識）</span></span><span class="num">5,189</span></div>
+            <div class="tr"><i style="--w:96.1%;background:#1a1a1a;"></i><span class="thline" style="left:73.1%;border-color:var(--gold-d);"></span></div>
+          </div>
+          <div class="hbar">
+            <div class="hl"><span>値引き後</span><span class="num" style="color:#6b6555;">5,079</span></div>
+            <div class="tr"><i style="--w:94.1%;background:#6b6555;"></i><span class="thline" style="left:73.1%;border-color:var(--gold-d);"></span></div>
+          </div>
+          <div class="vgap"></div>
+          <div class="hbar">
+            <div class="hl"><span>周辺売出帯<span class="small">（売出ベース・成約実勢ではない）</span></span><span class="num" style="color:#8a7c50;">3,500〜4,000</span></div>
+            <div class="tr"><i style="--w:74.1%;background:#d5cbaa;"></i><span class="seg" style="left:64.8%;width:9.3%;"></span><span class="thline" style="left:73.1%;border-color:var(--gold-d);"></span></div>
+          </div>
+          <div class="hbar">
+            <div class="hl"><span>試算の起点<span class="small">（周辺帯の中央値。売り出し価格の提案ではない）</span></span><span class="num" style="color:var(--blue);">3,750</span></div>
+            <div class="tr"><i style="--w:69.4%;background:#2e5fa8;"></i><span class="thline" style="left:73.1%;border-color:var(--gold-d);"></span></div>
+          </div>
+          <p class="small" style="text-align:right;margin-top:4px;">スケール：0〜5,400万円　┊ 金の破線＝<b style="color:var(--gold-d);">回収ライン（連結原価）3,948万円</b></p>
+        </div>
+        <div class="note" style="margin-top:12px;">
+          <b>読み方：</b>金の破線（回収ライン＝連結原価3,948万円）より右まで棒が届いていれば原価回収。<br>
+          <b>周辺売出帯と試算の起点は破線の左＝今すぐ売ると原価に届かない公算が大きい。</b>広告価格5,189万円は破線の右＝売り急がず、民泊で稼ぎながら実勢の回復を待つ理由がこの図。
+        </div>
+      </div>
+      <div class="card rv">
+        <b style="font-size:14.5px;">📊 運営の実力値</b>
+        <div class="hbar" style="margin-top:12px;">
+          <div class="hl"><span>1泊あたり粗利｜実績</span><span class="num">約1.2万円</span></div>
+          <div class="tr"><i style="--w:46%;background:#c19534;"></i></div>
+        </div>
+        <div class="hbar">
+          <div class="hl"><span>1泊あたり粗利｜設計値</span><span class="num">約2.6万円</span></div>
+          <div class="tr"><i style="--w:100%;background:#1a1a1a;"></i></div>
+        </div>
+        <p class="small" style="margin-top:6px;"><b style="color:var(--red);">実績と設計に2倍超の乖離</b> — 設計値：10泊で売上33.3万円・粗利25.8万円（シミュレーションExcel）。乖離の分解（実勢単価・OTA手数料・清掃原価・割引率）は齋藤さんがアジェンダ④で持参。</p>
+        <div class="vgap"></div>
+        <div class="hbar">
+          <div class="hl"><span>イチテンゴ固定費の内訳（<span class="num">187,500</span>円/月・光熱費別）</span></div>
+          <div class="tr" style="height:26px;">
+            <i style="--w:80%;background:#9a7626;"></i>
+            <span style="position:absolute;left:8px;top:0;line-height:26px;color:#fff;font-size:11.5px;font-weight:700;z-index:1;">家賃＋委託費 約8割</span>
+            <span style="position:absolute;right:8px;top:0;line-height:26px;color:#6b6555;font-size:11px;z-index:1;">その他</span>
+          </div>
+        </div>
+        <div class="facts" style="margin-top:14px;">
+          <div class="fact"><div class="fh">🏷 経緯</div>新築戸建てとして販売も約1年成約に至らず → 民泊（新法届出）へ転用、運営開始1ヶ月</div>
+          <div class="fact"><div class="fh">🛏 掲載</div>「YOHAKU inuyama」＝一日一組限定の一棟貸し（最大5名）・犬山城下町/犬山駅 徒歩圏・Vacation STAY（楽天）</div>
+          <div class="fact"><div class="fh">📈 実績（1ヶ月目）</div>稼働30%＝9泊/月 → 粗利10〜11万円 → イチテンゴ月次 ▲約8万円（現行家賃16万円ベース）</div>
+          <div class="fact"><div class="fh">🏘 戸建て賃貸相場（犬山駅近辺）</div>2LDK〜3DK 約7.8万円／3LDK以上 約8.9万円／実績平均 約8.3万円（齋藤さん調べ）</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>2. 出口の整理 — 実需売却が本線<span class="tag">意見</span></h2>
-  <table>
-    <tr><th style="width:14%">出口</th><th style="width:34%">中身</th><th>評価</th></tr>
-    <tr class="hl"><td class="c"><b>A. 実需売却</b><br><span class="small">（本線）</span></td><td class="small">住まいとして土地（熊沢）＋建物（ラ・カーサ）を同時売却。民泊収入で回収を積みながら回収ラインに乗ったら売る（当初構想どおり）</td><td class="small">実勢3,500〜4,000万円＝今すぐの売却では原価3,948万円に届かない。民泊インカムの積み増し＋資材高騰の追い風で回収ラインへ（2-2）。運用は基本5年（2031年6月以降に売却判断・年1回の定点観測で前倒し協議可）。定期借家等で内覧・引渡しの窓を確保。宿泊ゲスト→購入検討の「泊まれるモデルハウス」導線も副次効果</td></tr>
-    <tr><td class="c"><b>B. 投資売却</b><br><span class="small">（行わない）</span></td><td class="small">収益物件（オーナーチェンジ）として投資家へ売却する案</td><td class="small">下記3のとおり当初案16万円でも成立していない。本件では採用しない</td></tr>
-    <tr><td class="c"><b>C. 民泊仕様＋ノウハウ付き売却</b><br><span class="small">（当初構想）</span></td><td class="small">数年保有して実績を付け、民泊仕様の物件＋運営ノウハウを売却し、新築時同様の価格（5,000万円級）を狙う会社の当初構想。<b>渡せるのは物件とノウハウのみ</b>（新法の届出は買い手が再届出・リスティング等のアカウント資産や人員は移転できない）＝事業譲渡（M&A）ではなく「居抜き売却＋運営指導」が実態</td><td class="small">新法は届出制のため許認可プレミアムはゼロ。ノウハウの伝承単体には値段がつきにくく（買い手が事前検証できない）、上乗せの実態は<b>①民泊仕様の初期投資・立ち上げ期間を省ける価値 ②実績データ（単価・稼働）の説得力＝合わせて数百万円規模が現実的な線</b>。5,000万円級の正当化にはまず設計値稼働（満枠15泊×粗利2.6万円/泊→年300万円級）の実績が前提。それまでの民泊継続はA・C共通の待機戦略（賃料は完全固定・年1回見直し＝6章）</td></tr>
-  </table>
+  <!-- ============ 2. 出口 ============ -->
+  <section class="sec" id="s2">
+    <div class="sec-h"><span class="sec-no">SECTION 2</span><h2>出口の整理 — 実需売却が本線</h2><span class="tag">意見</span></div>
+    <div class="grid3" style="margin-top:20px;">
+      <div class="exit win rv">
+        <span class="xbadge">本線</span>
+        <div class="xt">🏠 A. 実需売却</div>
+        <div class="xs">住まいとして土地（熊沢）＋建物（ラ・カーサ）を同時売却</div>
+        <ul>
+          <li>民泊収入で回収を積みながら、回収ラインに乗ったら売る（当初構想どおり）</li>
+          <li>運用は<b>基本5年（2031年6月以降に売却判断）</b>・年1回の定点観測で前倒し協議可</li>
+          <li>定期借家等で内覧・引渡しの窓を確保</li>
+          <li>宿泊ゲスト→購入検討の<b>「泊まれるモデルハウス」</b>導線も副次効果</li>
+        </ul>
+      </div>
+      <div class="exit no rv">
+        <span class="xbadge">行わない</span>
+        <div class="xt">📉 B. 投資売却</div>
+        <div class="xs">収益物件（オーナーチェンジ）として投資家へ売却する案</div>
+        <ul>
+          <li>当初案16万円でも成立していない（SECTION 3）</li>
+          <li>投資家の要求利回りで逆算すると3,200万円前後＝実需の実勢すら下回る</li>
+          <li>身内賃料・実績1ヶ月で評価も渋い ＝ 本件では採用しない</li>
+        </ul>
+      </div>
+      <div class="exit alt rv">
+        <span class="xbadge">当初構想</span>
+        <div class="xt">🔑 C. 民泊仕様＋ノウハウ付き売却</div>
+        <div class="xs">実績を付けて5,000万円級を狙う構想 — 実態は「居抜き売却＋運営指導」</div>
+        <ul>
+          <li>新法は届出制＝許認可プレミアムはゼロ。上乗せの現実線は<b>数百万円規模</b>（SECTION 2-4）</li>
+          <li>5,000万円級の正当化にはまず<b>設計値稼働の実績</b>（年300万円級）が前提</li>
+          <li>それまでの民泊継続はA・C共通の待機戦略</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <h2>2-2. 売り時の試算 — いつ売るのが得か<span class="tag">試算</span></h2>
-  <div class="avoid">
-  <p class="small" style="margin-bottom:2px;">保有を続けた場合の「売却価格＋それまでの連結インカム」の合計（手取り総額イメージ・万円）。破線＝連結原価3,948万円（回収ライン）。起点の<b>3,750万円は周辺売出帯3,500〜4,000万円の中央値</b>（試算の起点であり、売り出し価格の提案ではない。詳細は下記※）。</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:8.5pt;margin:4px 0 2px;">
-    <span><svg width="22" height="10"><line x1="0" y1="5" x2="14" y2="5" stroke="#2e5fa8" stroke-width="2"/><circle cx="18" cy="5" r="3.5" fill="#2e5fa8"/></svg> 好転（相場+1%/年・民泊改善 月+10万）</span>
-    <span><svg width="22" height="10"><line x1="0" y1="5" x2="14" y2="5" stroke="#9a7626" stroke-width="2"/><rect x="15" y="2" width="7" height="7" fill="#9a7626"/></svg> 中位（相場±0・現状 月+5万）</span>
-    <span><svg width="22" height="10"><line x1="0" y1="5" x2="14" y2="5" stroke="#b0475a" stroke-width="2"/><polygon points="18,1 22,8 14,8" fill="#b0475a"/></svg> 厳しめ（相場▲2%/年・現状 月+5万）</span>
-  </div>
-  <svg viewBox="0 0 700 292" style="width:100%;height:auto;" role="img" aria-label="売却時期別の手取り総額試算。今売ると実勢中位3,750万円で連結原価3,948万円に届かない。5年後は好転シナリオで4,541万円、中位で4,050万円、厳しめで3,690万円。運用の基本線は5年">
-    <!-- grid -->
-    <g stroke="#e7e2d4" stroke-width="1">
-      <line x1="60" y1="20" x2="640" y2="20"/><line x1="60" y1="75" x2="640" y2="75"/>
-      <line x1="60" y1="130" x2="640" y2="130"/><line x1="60" y1="185" x2="640" y2="185"/><line x1="60" y1="240" x2="640" y2="240"/>
-    </g>
-    <g font-size="11" fill="#555" font-family="Montserrat,sans-serif">
-      <text x="54" y="24" text-anchor="end">4,600</text><text x="54" y="79" text-anchor="end">4,300</text>
-      <text x="54" y="134" text-anchor="end">4,000</text><text x="54" y="189" text-anchor="end">3,700</text><text x="54" y="244" text-anchor="end">3,400</text>
-    </g>
-    <!-- 回収ライン 連結原価3,948 -->
-    <line x1="60" y1="140" x2="640" y2="140" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="7 5"/>
-    <text x="636" y="156" text-anchor="end" font-size="10.5" fill="#1a1a1a" font-family="'Noto Sans JP',sans-serif" font-weight="700">回収ライン＝連結原価 3,948</text>
-    <!-- S1 厳しめ -->
-    <polyline points="80,176 170,179 260,181 350,183 440,185 530,187" fill="none" stroke="#b0475a" stroke-width="2"/>
-    <!-- S2 中位 -->
-    <polyline points="80,176 170,165 260,154 350,143 440,132 530,121" fill="none" stroke="#9a7626" stroke-width="2"/>
-    <!-- S3 好転 -->
-    <polyline points="80,176 170,147 260,118 350,89 440,60 530,31" fill="none" stroke="#2e5fa8" stroke-width="2"/>
-    <!-- markers -->
-    <g fill="#2e5fa8"><circle cx="80" cy="176" r="4.5"><title>今売却: 3,750万円（実勢中位）</title></circle><circle cx="170" cy="147" r="4.5"><title>1年後: 3,908万円</title></circle><circle cx="260" cy="118" r="4.5"><title>2年後: 4,065万円＝原価超え</title></circle><circle cx="350" cy="89" r="4.5"><title>3年後: 4,224万円</title></circle><circle cx="440" cy="60" r="4.5"><title>4年後: 4,382万円</title></circle><circle cx="530" cy="31" r="4.5"><title>5年後: 4,541万円</title></circle></g>
-    <g fill="#9a7626"><rect x="76" y="172" width="8" height="8"><title>今売却: 3,750万円（実勢中位）</title></rect><rect x="166" y="161" width="8" height="8"><title>1年後: 3,810万円</title></rect><rect x="256" y="150" width="8" height="8"><title>2年後: 3,870万円</title></rect><rect x="346" y="139" width="8" height="8"><title>3年後: 3,930万円＝回収ライン目前</title></rect><rect x="436" y="128" width="8" height="8"><title>4年後: 3,990万円＝回収ライン超え</title></rect><rect x="526" y="117" width="8" height="8"><title>5年後: 4,050万円</title></rect></g>
-    <g fill="#b0475a"><polygon points="80,171 85,181 75,181"><title>今売却: 3,750万円（実勢中位）</title></polygon><polygon points="170,174 175,184 165,184"><title>1年後: 3,735万円</title></polygon><polygon points="260,176 265,186 255,186"><title>2年後: 3,722万円</title></polygon><polygon points="350,178 355,188 345,188"><title>3年後: 3,709万円</title></polygon><polygon points="440,180 445,190 435,190"><title>4年後: 3,699万円</title></polygon><polygon points="530,182 535,192 525,192"><title>5年後: 3,690万円</title></polygon></g>
-    <!-- start / end labels -->
-    <g font-size="12" font-family="Montserrat,'Noto Sans JP',sans-serif" font-weight="600" fill="#1a1a1a">
-      <text x="84" y="201">3,750</text>
-      <text x="544" y="35">4,541<tspan font-size="10" font-weight="400">（+791）</tspan></text>
-      <text x="544" y="125">4,050<tspan font-size="10" font-weight="400">（+300）</tspan></text>
-      <text x="544" y="203">3,690<tspan font-size="10" font-weight="400">（▲60）</tspan></text>
-    </g>
-    <!-- x labels -->
-    <g font-size="11.5" fill="#333" font-family="'Noto Sans JP',sans-serif" text-anchor="middle">
-      <text x="80" y="266">今売却（2026）</text><text x="170" y="266">1年後</text><text x="260" y="266">2年後</text><text x="350" y="266">3年後</text><text x="440" y="266">4年後</text><text x="530" y="266">5年後（2031）</text>
-    </g>
-  </svg>
-  <table class="small">
-    <tr><th>シナリオ（前提）</th><th>今売却</th><th>1年後</th><th>2年後</th><th>3年後</th><th>4年後</th><th>5年後</th><th>5年待った差</th></tr>
-    <tr><td>好転：相場+1%/年（資材高騰の波及）＋民泊改善（連結 月+10万円）</td><td class="r num">3,750</td><td class="r num">3,908</td><td class="r num">4,065</td><td class="r num">4,224</td><td class="r num">4,382</td><td class="r num">4,541</td><td class="r num">+791万円</td></tr>
-    <tr><td>中位：相場±0（減価と資材高が相殺）＋現状実績（連結 月+5万円）</td><td class="r num">3,750</td><td class="r num">3,810</td><td class="r num">3,870</td><td class="r num">3,930</td><td class="r num">3,990</td><td class="r num">4,050</td><td class="r num">+300万円</td></tr>
-    <tr><td>厳しめ：相場▲2%/年＋現状実績（連結 月+5万円）</td><td class="r num">3,750</td><td class="r num">3,735</td><td class="r num">3,722</td><td class="r num">3,709</td><td class="r num">3,699</td><td class="r num">3,690</td><td class="r num">▲60万円</td></tr>
-  </table>
-  <div class="note">
-    <ul class="tight">
-      <li><b>今すぐ売ると周辺売出帯3,500〜4,000万円（成約実勢はさらに下の可能性あり）＝ 連結原価3,948万円に対し▲450〜+50万円超の確定損リスク</b></li>
-      <li>待つ場合：<b>中位でも4年目に3,990万円＝回収ライン超え</b>、5年後4,050万円（+300万円）。好転（資材高騰の波及＋民泊改善）なら<b>2年目で原価超え</b>・5年で+791万円。厳しめでも5年待ちの差は▲60万円にとどまる</li>
-      <li>相場トレンドは<b>資材高騰（追い風）と住宅ローン金利上昇（向かい風）の綱引き</b>。金利はすでに1%台〜でゼロ金利時代とは違い、買い手の月々予算を直撃する。金利がさらに上がる局面では厳しめシナリオに寄る前提で見る</li>
-      <li>∴ <b>待つ下振れが小さく（5年で▲60万円）、上振れが大きい（+300〜+791万円）非対称</b> ＝ 当初構想「民泊の収入と実績を積みながら良い金額で売る」は合理的。売り急いで売出帯まで値下げする方が損を確定させる</li>
-      <li><b>運用の基本線は5年（2031年6月以降に売却判断）</b>＝直近1年は柏森の賃貸化等と案件が重なるため、売却の実務対応（内覧等）を並行させない（チーム内の実務検討）。ただし<b>年1回（賃料見直しと同時）の定点観測</b>で周辺の成約事例＝実勢を確認し、実勢＋累計インカムが回収ライン（連結原価3,948万円＋売却諸費用）を明確に超えた場合は前倒し売却を協議できる形を残す＝好転シナリオの売り窓（2年目〜）を逃さない保険。金利急騰で厳しめに寄った場合も同じ場で早期に判断する。<b>待つ力の源泉は民泊インカム→賃料構造（6章）がその前提</b></li>
-    </ul>
-  </div>
-  <p class="small">※基準値3,750万円の理由：保有継続と今売却を比べるには「今売った場合いくらか」の起点が1つ必要なため、周辺売出帯3,500〜4,000万円（当社売出当時の周辺建売の売出価格。<b>売出ベースで成約実勢ではない＝成約事例は要確認</b>）の中央値を採用した。フルオーダー注文住宅の品質プレミアムを織り込まない保守側の参考値（プレミアムが取れれば上振れ・成約実勢が低ければ下振れ）。<b>これは試算の起点であって売り出し価格の提案ではない</b>——実際の売出価格は回収ラインを意識して別途決める（アジェンダ⑥）。</p>
-  <div class="note">
-    <p style="margin-bottom:4px;"><b>保守帯で試算する理由 — 「3,500〜4,000万円で売り出す」という提案ではない</b></p>
-    <ul class="tight">
-      <li>5,189万円はフルオーダー注文住宅として<b>品質見合いの適正価格という当社認識</b>であり、本資料もその認識を変えていない</li>
-      <li>ただし「保有継続 vs 今売却」の損得を測る物差しには、価値ではなく<b>「今すぐ現実に換金できる見込み額」</b>を使う必要がある。約1年・名古屋圏向け広告でも成約に至らなかった事実を踏まえると、換金見込みは周辺売出帯で見るのが安全側</li>
-      <li>∴ 保守帯の採用は<b>試算を甘くしないための安全弁</b>。売出価格そのものは適正価格側（5,000万円級）を維持してよく、「投げ売りしない」方針とも整合する</li>
-      <li>適正価格と換金見込みのギャップを埋める手段こそが、①民泊での回収・実績づくり ②宿泊・内覧で品質を体感させる導線 ③資材高騰の追い風待ち＝<b>本資料の戦略そのもの</b></li>
-    </ul>
-  </div>
-  <p class="small">相場トレンド+1%／±0／▲2%は仮置き＝資材高騰（新築価格の上昇＝中古相場への波及・プラス要因）と住宅ローン金利上昇（1%台〜・買い手の予算縮小＝マイナス要因）の綱引きを幅で表現。連結インカムは齋藤さん実績の外部キャッシュ概算。</p>
-  </div>
+  <!-- ============ 2-2. 売り時 ============ -->
+  <section class="sec" id="s22">
+    <div class="sec-h"><span class="sec-no">SECTION 2-2</span><h2>売り時の試算 — いつ売るのが得か</h2><span class="tag">試算</span></div>
+    <div class="card chart-card rv" id="chartHost">
+      <p class="small">保有を続けた場合の「売却価格＋それまでの連結インカム」の合計（手取り総額イメージ・万円）。破線＝連結原価<b class="num">3,948</b>万円（回収ライン）。起点<b class="num">3,750</b>万円は周辺売出帯の中央値（試算の起点であり売り出し価格の提案ではない）。<b>グラフ上をなぞると各年の数値が出ます。</b></p>
+      <div class="legend" id="legend"></div>
+      <div style="position:relative;">
+        <svg id="sellChart" viewBox="0 0 760 340" role="img" aria-label="売却時期別の手取り総額試算。今売ると3,750万円で回収ライン3,948万円に届かない。5年後は好転4,541万円・中位4,050万円・厳しめ3,690万円。中位でも4年目に回収ライン超え"></svg>
+        <div class="ctip" id="ctip"></div>
+      </div>
+      <table class="mini">
+        <tr><th style="width:34%;">シナリオ（前提）</th><th>今売却</th><th>1年後</th><th>2年後</th><th>3年後</th><th>4年後</th><th>5年後</th><th>5年待った差</th></tr>
+        <tr><td>好転：相場+1%/年（資材高騰の波及）＋民泊改善（連結 月+10万円）</td><td class="r">3,750</td><td class="r">3,908</td><td class="r">4,065</td><td class="r">4,224</td><td class="r">4,382</td><td class="r">4,541</td><td class="r"><b>+791万円</b></td></tr>
+        <tr class="hl"><td>中位：相場±0（減価と資材高が相殺）＋現状実績（連結 月+5万円）</td><td class="r">3,750</td><td class="r">3,810</td><td class="r">3,870</td><td class="r">3,930</td><td class="r">3,990</td><td class="r">4,050</td><td class="r"><b>+300万円</b></td></tr>
+        <tr><td>厳しめ：相場▲2%/年＋現状実績（連結 月+5万円）</td><td class="r">3,750</td><td class="r">3,735</td><td class="r">3,722</td><td class="r">3,709</td><td class="r">3,699</td><td class="r">3,690</td><td class="r"><b>▲60万円</b></td></tr>
+      </table>
+      <div class="grid3" style="margin-top:14px;">
+        <div class="fact"><div class="fh">⚠️ 今すぐ売ると</div>周辺売出帯3,500〜4,000万円（成約実勢はさらに下の可能性）＝連結原価3,948万円に対し<b style="color:var(--red);">▲450〜+50万円の確定損リスク</b></div>
+        <div class="fact"><div class="fh">⏳ 待つと</div><b>中位でも4年目に回収ライン超え</b>（3,990万円）。好転なら<b>2年目で原価超え</b>・5年で+791万円。厳しめでも5年待ちの差は▲60万円にとどまる</div>
+        <div class="fact"><div class="fh">⚖️ 非対称性</div>下振れが小さく（▲60万円）上振れが大きい（+300〜+791万円）＝<b>「民泊で稼ぎながら待つ」が合理的</b>。売り急いで値下げする方が損を確定させる</div>
+      </div>
+      <div class="note">
+        <ul class="tight">
+          <li>相場トレンドは<b>資材高騰（追い風）と住宅ローン金利上昇（向かい風）の綱引き</b>。金利は既に1%台〜＝買い手の月々予算を直撃。さらに上がる局面では厳しめシナリオに寄る前提で見る</li>
+          <li>保守帯で試算する理由：損得の物差しには価値ではなく<b>「今すぐ現実に換金できる見込み額」</b>を使う（約1年成約しなかった事実を踏まえた安全弁）。売出価格そのものは適正価格側（5,000万円級）を維持してよい</li>
+          <li>適正価格と換金見込みのギャップを埋める手段こそ ①民泊での回収・実績づくり ②宿泊・内覧で品質を体感させる導線 ③資材高騰の追い風待ち ＝ <b>本資料の戦略そのもの</b></li>
+        </ul>
+      </div>
+      <p style="font-weight:900;margin:22px 0 0;">📅 売却までのタイムライン（基本線＝5年運用）</p>
+      <div class="tl">
+        <div class="tstep big"><span class="tdot"></span><div class="ty2">2026</div><div class="tt">民泊運用期スタート<br>（運営開始済・売却実務は行わない）</div></div>
+        <div class="tstep"><span class="tdot"></span><div class="ty2">2027</div><div class="tt">年1回の定点観測①<br>賃料見直し＋実勢確認</div></div>
+        <div class="tstep"><span class="tdot"></span><div class="ty2">2028</div><div class="tt">定点観測②<br>好転なら前倒し協議も</div></div>
+        <div class="tstep"><span class="tdot"></span><div class="ty2">2029</div><div class="tt">定点観測③</div></div>
+        <div class="tstep"><span class="tdot"></span><div class="ty2">2030</div><div class="tt">定点観測④<br>売却準備の助走</div></div>
+        <div class="tstep big"><span class="tdot"></span><div class="ty2">2031.6〜</div><div class="tt"><b>売却判断期</b><br>定期借家解約→空室渡し・即入居可で実需売却を再起動</div></div>
+      </div>
+      <p class="small" style="margin-top:10px;">前倒しのトリガー＝実勢＋累計インカムが回収ライン（連結原価3,948万円＋売却諸費用）を明確に超えたとき（協議しない限り売却実務は発生しない）。直近1年は柏森の賃貸化等と重なるため売却実務は並行させない。</p>
+    </div>
+  </section>
 
-  <div class="avoid">
-  <p style="font-weight:700;margin:10px 0 4px;">売却までのタイムライン（基本線＝5年運用）</p>
-  <table class="small">
-    <tr><th style="width:24%">期間</th><th>やること</th></tr>
-    <tr class="hl"><td class="c"><span class="num">2026</span>下期〜<span class="num">2031</span>上期<br>民泊運用期（基本5年）</td><td>売却の実務対応（内覧等）は行わず民泊運用に専念。<b>年1回（賃料見直しと同時）の定点観測</b>＝周辺成約事例で実勢を確認し、実勢＋累計インカムが回収ラインを明確に超えたら<b>前倒し売却を協議</b>（協議しない限り売却実務は発生しない）</td></tr>
-    <tr><td class="c"><span class="num">2031</span>年6月以降<br>売却判断期</td><td>会社として売却・処分を判断し、実需売却を再起動（回収ラインを意識した価格で募集・投げ売りしない）。定期借家等の解約条項で<b>「空室渡し・即入居可」</b>に切り替えて売る</td></tr>
-  </table>
-  </div>
+  <!-- ============ 2-3. 買い手 ============ -->
+  <section class="sec" id="s23">
+    <div class="sec-h"><span class="sec-no">SECTION 2-3</span><h2>売却時の見え方 — 買い手ごとに「値段の物差し」が違う</h2><span class="tag">意見</span></div>
+    <div class="grid3">
+      <div class="persona win rv">
+        <span class="pi">👪</span><div class="pn">A. 実需買い手<span class="pb">本線</span></div>
+        <dl>
+          <dt>買い手像</dt><dd>自宅を探す家族</dd>
+          <dt>価格の物差し</dt><dd>周辺相場と月々のローン返済額。<b>利回りは見ない</b></dd>
+          <dt>当物件の見え方</dt><dd>フルオーダーの仕様・質（吹き抜け等）が建売との違い。写真では伝わりにくい→<b>宿泊・内覧で体感させるのが品質プレミアムの要</b>。民泊利用歴があるため中古扱い。長期優良住宅の認定有無は要確認（認定済みなら強い訴求材料）</dd>
+          <dt>売る前に整えること</dt><dd>定期借家等で<b>「空室渡し・即入居可」を確約</b>。内覧と民泊予約のブロック運用</dd>
+        </dl>
+      </div>
+      <div class="persona no rv">
+        <span class="pi">📈</span><div class="pn">B. 投資家<span class="pb">売らない</span></div>
+        <dl>
+          <dt>価格の物差し</dt><dd><b>利回りがすべて</b>：価格＝年間賃料÷期待利回り。賃料が価格を決める</dd>
+          <dt>当物件の見え方</dt><dd>賃料16万円でも表面6%前後で逆算すると<b class="num">3,200</b>万円前後＝実需の実勢すら下回る。身内賃料・実績1ヶ月で評価も渋い</dd>
+          <dt>（参考）売るなら</dt><dd>賃料復元＋レントロール3年分が必須になる＝本件では行わない</dd>
+        </dl>
+      </div>
+      <div class="persona alt rv">
+        <span class="pi">🛏</span><div class="pn">C. 民泊事業者<span class="pb">当初構想の売り先</span></div>
+        <dl>
+          <dt>価格の物差し</dt><dd>渡せるのは物件とノウハウのみ（届出は買い手が再届出）。上乗せ＝初期投資を省ける価値＋実績データの説得力</dd>
+          <dt>当物件の見え方</dt><dd>新法180泊上限が収益の天井として見える。運営1ヶ月では実績も薄い</dd>
+          <dt>売る前に整えること</dt><dd>通年実績（できれば設計値稼働）＋公式サイト・レビュー資産の整備</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="note rv">∴ 売主ラ・カーサの売却活動は<b>利回りを使わず「相場と月々返済」の言語で動く</b>（実需売却のため）。利回りが物差しになるのは投資用に売る場合だけ＝本件はその土俵に乗らない。</div>
+  </section>
 
-  <h2>2-3. 売却時の見え方 — 買い手ごとに「値段の物差し」が違う<span class="tag">意見</span></h2>
-  <div class="avoid">
-  <table class="small">
-    <tr><th style="width:15%"></th><th>A. 実需買い手（本線）</th><th>B. 投資家（参考＝売らない）</th><th>C. 民泊事業者（当初構想の売り先）</th></tr>
-    <tr><td><b>買い手像</b></td><td>自宅を探す家族</td><td>収益物件の購入者</td><td>民泊・簡易宿所の運営者、参入希望者</td></tr>
-    <tr><td><b>価格の物差し</b></td><td>周辺の新築・中古戸建て相場と、月々の住宅ローン返済額。<b>利回りは見ない</b></td><td><b>利回りがすべて</b>：価格＝年間賃料÷期待利回り。<b>賃料が価格を決める</b></td><td>渡せるのは物件とノウハウのみ（届出は買い手が再届出）。上乗せの実態＝民泊仕様の初期投資を省ける価値＋実績データの説得力</td></tr>
-    <tr><td><b>当物件の見え方</b></td><td>フルオーダー注文住宅の仕様・質（吹き抜け等）が建売との違い。ただし<b>写真では伝わりにくい→宿泊・内覧で体感させるのが品質プレミアムを価格に乗せる要</b>。民泊利用歴があるため「未入居」ではなく中古扱い。長期優良住宅の申請費用は予算計上済み＝認定済みなら住宅ローン控除等で強い訴求材料（<b>認定の有無は要確認</b>）</td><td>賃料16万円でも投資家の要求利回り（表面6%前後）で逆算すると3,200万円前後＝実需の実勢すら下回る。加えて身内賃料・実績1ヶ月で評価が渋い</td><td>新法180泊上限が収益の天井として見える。運営1ヶ月では実績も薄い</td></tr>
-    <tr><td><b>売る前に整えること</b></td><td>定期借家等で<b>「空室渡し・即入居可」を確約</b>できる状態にする（賃貸中のままでは実需に売れない）。内覧と民泊予約のブロック運用</td><td>（参考）売るなら賃料復元＋レントロール3年分が必須になる＝本件では行わない</td><td>通年実績（できれば設計値稼働）＋公式サイト・レビュー資産の整備が前提</td></tr>
-  </table>
-  <div class="note">
-    <ul class="tight">
-      <li>∴ 売主ラ・カーサの売却活動は<b>利回りを使わず「相場と月々返済」の言語で動く</b>（実需売却のため）</li>
-      <li>利回りが価格の物差しになるのは投資用に売る場合だけ。本件はその土俵に乗らない</li>
-    </ul>
-  </div>
-  </div>
+  <!-- ============ 2-4. ノウハウの正体 ============ -->
+  <section class="sec" id="s24">
+    <div class="sec-h"><span class="sec-no">SECTION 2-4</span><h2>「ノウハウ付き売却」の付加価値の正体 — 値付けを誤らないために</h2><span class="tag">意見</span></div>
+    <div class="grid2">
+      <div class="card rv">
+        <b style="font-size:14.5px;color:var(--red);">渡せないもの（＝値段に乗らないもの）</b>
+        <ul class="nglist">
+          <li><b>新法の届出（許認可）</b> — 移転できず買い手が再届出。届出制で誰でも取れる＝<b>許認可プレミアムはもともとゼロ</b>（参入障壁になるのは旅館業許可）</li>
+          <li><b>社員・運営体制</b> — 移転しない（本件は専属人員なし）</li>
+          <li><b>OTAアカウント・レビュー</b> — 原則アカウントに紐づき移転不可（プラットフォーム次第＝要確認）</li>
+          <li><b>ノウハウの伝承そのもの</b> — 渡せるが買い手が事前に検証できず<b>単体では値段がつきにくい</b></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <b style="font-size:14.5px;color:var(--gold-d);">値段の源泉（買い手が実際にお金を払うもの）</b>
+        <ul class="oklist">
+          <li><b>① 民泊仕様の初期投資が済んでいる</b> — 家具家電・消防設備・届出図面まで完備＝買った翌月から営業できる</li>
+          <li><b>② 実績データ</b> — 単価・稼働・季節性の数字＝事業計画と資金調達の根拠。<b>実績数字がノウハウの唯一の「証明書」</b></li>
+          <li><b>③ 引き継げる範囲のリスティング・レビュー</b> — 移転可否の確認が前提</li>
+        </ul>
+        <div class="big-badge" style="margin-top:12px;font-size:14px;">上乗せの現実的な規模 ＝ ①＋②＋③で<b>数百万円</b></div>
+      </div>
+    </div>
+    <div class="note rv">∴「ノウハウ付きだから高く売れる」は<b>実績数字が付いて初めて成立する</b>。5,000万円級を狙うなら、まず民泊を設計値どおり回して実績を作ることが先＝ここでも賃料構造（SECTION 6）に戻ってくる。</div>
+  </section>
 
-  <h2>2-4. 「ノウハウ付き売却」の付加価値の正体 — 値付けを誤らないために<span class="tag">意見</span></h2>
-  <div class="avoid">
-  <table class="small">
-    <tr><th colspan="2">渡せないもの（＝値段に乗らないもの）</th></tr>
-    <tr><td style="width:34%">新法の届出（許認可）</td><td>移転できず買い手が再届出。しかも<b>届出制で要件を満たせば誰でも取れる＝許認可プレミアムはもともとゼロ</b>（参入障壁になるのは旅館業許可であって新法民泊ではない）</td></tr>
-    <tr><td>社員・運営体制</td><td>移転しない（本件は専属人員なし）</td></tr>
-    <tr><td>OTAアカウント・レビュー</td><td>原則アカウントに紐づき移転不可（プラットフォーム次第＝要確認）</td></tr>
-    <tr><td>ノウハウの伝承そのもの</td><td>渡せるが、買い手が事前に検証できないため<b>単体では値段がつきにくい</b></td></tr>
-  </table>
-  <table class="small">
-    <tr><th colspan="2">値段の源泉（買い手が実際にお金を払うもの）</th></tr>
-    <tr><td style="width:34%">① 民泊仕様の初期投資が済んでいる</td><td>家具家電・消防設備・届出図面まで完備＝<b>買い手は買った翌月から営業を始められる</b>（立ち上げ費用と期間の省略価値）</td></tr>
-    <tr><td>② 実績データ</td><td>単価・稼働・季節性の数字＝買い手の事業計画と資金調達の根拠。<b>実績数字がノウハウの唯一の「証明書」</b></td></tr>
-    <tr><td>③ 引き継げる範囲のリスティング・レビュー</td><td>移転可否の確認が前提。引き継げなければその分価値は下がる</td></tr>
-  </table>
-  <div class="note">
-    <ul class="tight">
-      <li>∴ 「ノウハウ付きだから高く売れる」は、<b>実績数字が付いて初めて成立する</b>。上乗せの現実的な規模は①＋②＋③で数百万円</li>
-      <li>5,000万円級を狙うなら、まず民泊を設計値どおり回して実績を作ることが先＝ここでも賃料構造（6章）に戻ってくる</li>
-    </ul>
-  </div>
-  </div>
+  <!-- ============ 3. 利回り ============ -->
+  <section class="sec" id="s3">
+    <div class="sec-h"><span class="sec-no">SECTION 3</span><h2>投資売却は当初案16万円でも成立していない</h2><span class="tag">試算</span></div>
+    <div class="card rv">
+      <p class="small">市川さん試算（売却額約<b class="num">4,414</b>万円想定）をそのまま使った場合の利回り。<span style="color:var(--red);font-weight:700;">破線＝事業融資金利 約3%</span> — 実質利回りがこれを下回れば逆ザヤ。</p>
+      <div style="max-width:760px;position:relative;padding-top:6px;">
+        <div class="hbar"><div class="hl"><span>賃料<b class="num">16</b>万円（当初案）｜表面</span><span class="num">4.35%</span></div><div class="tr"><i style="--w:62%;background:#cfc4a4;"></i></div></div>
+        <div class="hbar"><div class="hl"><span style="padding-left:1em;">└ 実質</span><span class="num" style="color:var(--red);">2.81%　⚠️逆ザヤ</span></div><div class="tr"><i style="--w:40%;background:#9a7626;"></i><span class="thline" style="left:42.9%;"></span></div></div>
+        <div class="vgap"></div>
+        <div class="hbar"><div class="hl"><span>賃料<b class="num">10</b>万円｜表面</span><span class="num">2.72%</span></div><div class="tr"><i style="--w:39%;background:#cfc4a4;"></i></div></div>
+        <div class="hbar"><div class="hl"><span style="padding-left:1em;">└ 実質</span><span class="num" style="color:var(--red);">1.21%</span></div><div class="tr"><i style="--w:17%;background:#9a7626;"></i><span class="thline" style="left:42.9%;"></span></div></div>
+        <div class="vgap"></div>
+        <div class="hbar"><div class="hl"><span>賃料<b class="num">8</b>万円｜表面</span><span class="num">2.18%</span></div><div class="tr"><i style="--w:31%;background:#cfc4a4;"></i></div></div>
+        <div class="hbar"><div class="hl"><span style="padding-left:1em;">└ 実質</span><span class="num" style="color:var(--red);">0.68%</span></div><div class="tr"><i style="--w:10%;background:#9a7626;"></i><span class="thline" style="left:42.9%;"></span></div></div>
+        <p class="small" style="text-align:right;margin-top:2px;">スケール：0〜7%　┊ 破線＝事業融資金利 約3%（x=3%）</p>
+      </div>
+      <div class="note">
+        <ul class="tight">
+          <li>想定売却額4,414万円は広告価格に近い水準が前提。投資家が地方戸建てに求める利回り（表面6%前後）で逆算すれば<b class="num">3,200</b>万円前後＝<b>実勢（3,500〜4,000万円）をさらに下回り、原価割れが深くなるだけ</b></li>
+          <li>利回り以前に、オーナーチェンジの買い手・銀行は「賃料の継続性」を見る。借主がグループ会社＝<b>身内賃料に見え評価が渋い</b>うえ、レントロールも運営1ヶ月分のみ</li>
+          <li>∴ <b>賃料を出口理論で固定する必要はない</b>（浦志さんの「そもそも投資物件として計画されていない」に同意）</li>
+        </ul>
+      </div>
+      <table class="mini">
+        <tr><th colspan="3">（参考）「利回り」の分母の違い — 議論の際は分母の確認から</th></tr>
+        <tr><th style="width:34%;">数字</th><th style="width:33%;">分母</th><th>意味</th></tr>
+        <tr><td>表面<span class="num">4.35</span>%／実質<span class="num">2.81</span>%（市川さん試算）</td><td>収益物件としての想定売却価格 約<span class="num">4,414</span>万円</td><td><b>買い手（投資家）から見た</b>利回り</td></tr>
+        <tr><td>賃料利回り<span class="num">3.65</span>%（SECTION 6・固定12万円時）</td><td>連結投下原価<span class="num">3,948</span>万円（建物3,048万＋土地900万）</td><td>グループ全体で寝ているお金の稼ぎ</td></tr>
+        <tr><td>ラ・カーサ単体<span class="num">4.72</span>%（固定12万円時。16万円なら<span class="num">6.30</span>%）</td><td>建物原価<span class="num">3,048</span>万円</td><td>建物負担に対する賃料収入。土地（熊沢）の働き分を含まない見かけの数字</td></tr>
+      </table>
+    </div>
+  </section>
 
-  <h2>3. 投資売却は当初案16万円でも成立していない<span class="tag">試算</span></h2>
-  <div class="avoid">
-  <p class="small">市川さん試算（売却額約4,414万円想定）をそのまま使うと——</p>
-  <table>
-    <tr><th>賃料設定</th><th>表面利回り</th><th>実質利回り</th><th>判定</th></tr>
-    <tr><td class="c">月額<span class="num">16</span>万円（当初案）</td><td class="c"><span class="num">4.35</span>%</td><td class="c"><span class="num">2.81</span>%</td><td class="small">実質が事業融資金利（約3%）を下回る＝<b>逆ザヤ</b></td></tr>
-    <tr><td class="c">月額<span class="num">10</span>万円</td><td class="c"><span class="num">2.72</span>%</td><td class="c"><span class="num">1.21</span>%</td><td class="small">投資商品として不成立</td></tr>
-    <tr><td class="c">月額<span class="num">8</span>万円</td><td class="c"><span class="num">2.18</span>%</td><td class="c"><span class="num">0.68</span>%</td><td class="small">同上</td></tr>
-  </table>
-  <div class="note">
-    <ul class="tight">
-      <li>市川さん試算の想定売却額約4,414万円は広告価格に近い水準が前提。投資家が地方戸建てに一般に求める利回り（表面6%前後）で逆算すれば3,200万円前後＝<b>実勢（3,500〜4,000万円）をさらに下回り、原価割れが深くなるだけ</b></li>
-      <li>利回り以前の問題として、オーナーチェンジの買い手・銀行は「賃料の継続性」を見る。本件の借主はグループ会社のイチテンゴ＝第三者には<b>身内賃料に見え評価が渋くなる</b>うえ、示せるレントロールも運営1ヶ月分のみ</li>
-      <li>つまり賃料16万円を守っても、投資用の出口が実需の実勢を上回ることはない</li>
-      <li>∴ <b>賃料を出口理論で固定する必要はない</b>（浦志さんの「そもそも投資物件として計画されていない」に同意）</li>
-    </ul>
-  </div>
-  <table class="small">
-    <tr><th colspan="3">（参考）本資料に登場する「利回り」の分母の違い — 議論の際は分母の確認から</th></tr>
-    <tr><th style="width:34%">数字</th><th style="width:33%">分母</th><th>意味</th></tr>
-    <tr><td>表面<span class="num">4.35</span>%／実質<span class="num">2.81</span>%（市川さん試算）</td><td>収益物件としての想定売却価格 約<span class="num">4,414</span>万円</td><td><b>買い手（投資家）から見た</b>利回り</td></tr>
-    <tr><td>賃料利回り<span class="num">3.65</span>%（6章・固定12万円時）</td><td>連結投下原価<span class="num">3,948</span>万円（建物3,048万＋土地900万）</td><td>グループ全体で寝ているお金の稼ぎ</td></tr>
-    <tr><td>ラ・カーサ単体 <span class="num">4.72</span>%（固定12万円時。16万円なら<span class="num">6.30</span>%）</td><td>建物原価<span class="num">3,048</span>万円</td><td>建物負担に対する賃料収入。土地（熊沢）の働き分を含まない見かけの数字</td></tr>
-  </table>
-  </div>
+  <!-- ============ 4. 180泊 ============ -->
+  <section class="sec" id="s4">
+    <div class="sec-h"><span class="sec-no">SECTION 4</span><h2>稼働改善だけでは黒字化しない — 新法180泊の天井</h2><span class="tag">試算</span></div>
+    <div class="card rv">
+      <div class="flow" style="margin-top:0;">
+        <span class="fbox">法定上限 年<b class="num">180</b>泊 ＝ 月<b class="num">15</b>泊が天井</span>
+        <span class="fa">×</span>
+        <span class="fbox">実績粗利 <b class="num">1.2</b>万円/泊</span>
+        <span class="fa">＝</span>
+        <span class="fbox" style="border-color:var(--red);color:var(--red);">粗利 約<b class="num">17〜18</b>万円 ＜ 固定費<b class="num">18.75</b>万円</span>
+      </div>
+      <div style="max-width:760px;position:relative;margin-top:12px;">
+        <div class="hbar"><div class="hl"><span>満枠15泊 × 実績単価1.2万円</span><span class="num" style="color:var(--red);">約18万円 → 届かない</span></div><div class="tr"><i style="--w:45%;background:#b0475a;"></i><span class="thline" style="left:46.9%;border-color:var(--ink);"></span></div></div>
+        <div class="hbar"><div class="hl"><span>満枠15泊 × 設計単価2.6万円</span><span class="num" style="color:var(--blue);">約39万円 → 黒字余地</span></div><div class="tr"><i style="--w:97%;background:#2e5fa8;"></i><span class="thline" style="left:46.9%;border-color:var(--ink);"></span></div></div>
+        <p class="small" style="text-align:right;">スケール：0〜40万円　┊ 黒破線＝固定費18.75万円（光熱費別）</p>
+      </div>
+      <div class="note">∴ 稼働を法定満枠まで上げても、現行の固定費構造ではイチテンゴ単体は黒字化しない（市川さん案③単独は不成立）。<b>単価が設計値（2.6万円/泊）に近づけば黒字余地はある</b> → 伸びた分の分配は毎月の歩合ではなく<b>年1回の固定額見直し</b>で反映する（SECTION 6）。</div>
+    </div>
+  </section>
 
-  <h2>4. 稼働改善だけでは黒字化しない — 新法180泊の天井<span class="tag">試算</span></h2>
-  <div class="avoid">
-  <ul class="tight">
-    <li>住宅宿泊事業法（新法）の上限：年<span class="num">180</span>泊 ＝ 月平均<span class="num">15</span>泊が物理的な天井</li>
-    <li>実績の粗利単価 約<span class="num">1.2</span>万円/泊 × 満枠<span class="num">15</span>泊 ＝ 粗利 約<span class="num">17〜18</span>万円 ＜ 固定費<span class="num">18.75</span>万円（光熱費別）</li>
-    <li>∴ 稼働を法定満枠まで上げても、現行の固定費構造ではイチテンゴ単体は黒字化しない（市川さん案③単独は不成立）</li>
-    <li>単価が設計値（2.6万円/泊）に近づけば黒字余地はある → 伸びた分の分配は毎月の歩合ではなく<b>年1回の固定額見直し</b>で反映する（6章）</li>
-  </ul>
-  </div>
+  <!-- ============ 5. 税務 ============ -->
+  <section class="sec" id="s5">
+    <div class="sec-h"><span class="sec-no">SECTION 5</span><h2>税務の整理 — むしろ「下げる方が相場に近い」</h2><span class="tag">意見</span></div>
+    <div class="card rv">
+      <div class="scale-wrap">
+        <div class="scale">
+          <span class="band" style="left:8%;width:11%;"></span>
+          <span class="lbl up" style="left:13.5%;"><b>相場帯 7.8〜8.9万</b>戸建て賃貸の実勢</span>
+          <span class="mk" style="left:20%;"></span>
+          <span class="lbl dn" style="left:20%;"><b>9万円</b>税務の床<br>（相場上限に整合）</span>
+          <span class="mk star" style="left:50%;"></span>
+          <span class="lbl up" style="left:50%;"><b style="color:var(--gold-d);font-size:15px;">★ 12万円（提案）</b>相場の約1.4倍</span>
+          <span class="mk" style="left:90%;border-color:var(--red);"></span>
+          <span class="lbl dn" style="left:88%;"><b style="color:var(--red);">16万円（当初）</b>相場の約2倍＝説明が要る側</span>
+        </div>
+        <div style="height:56px;"></div>
+      </div>
+      <ul class="tight">
+        <li>グループ間で問題になるのは<b>相場より著しく低い賃料</b>（差額の寄附金認定）。物差しは近傍の第三者間相場</li>
+        <li>固定<b class="num">12</b>万円は相場の約1.4倍 → <b>「住宅ではなく民泊事業用の転貸」という用途プレミアム</b>として説明する（16万円＝約2倍より説明しやすい水準）</li>
+        <li>売上連動（歩合）は税務上の整合は取りやすいが、毎月の請求事務・変動型契約の運用負担が大きく採らない＝<b>実績の反映は年1回の固定額見直しで代替</b></li>
+        <li>契約書に賃料算定根拠（近傍相場＋民泊事業用の用途プレミアム）を明記し、<b>顧問税理士の確認</b>を取る。固定賃料のうち土地相当分を熊沢へ地代配分するかも併せて経理整理</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>5. 税務の整理 — むしろ「下げる方が相場に近い」<span class="tag">意見</span></h2>
-  <div class="avoid">
-  <ul class="tight">
-    <li>グループ間で問題になるのは<b>相場より著しく低い賃料</b>（差額の寄附金認定）。物差しは近傍の第三者間相場</li>
-    <li>戸建て住宅としての相場は7.8〜8.9万円 → <b>固定9万円は相場の上限側に整合＝税務の床として説明可能</b></li>
-    <li>逆に16万円は相場の約2倍で、「民泊事業前提のプレミアム」という説明が要る側。市川さんも㎡単価の算出根拠は調整可能と明言済み</li>
-    <li>固定12万円は相場の約1.4倍 → <b>「住宅ではなく民泊事業用の転貸」という用途プレミアム</b>として説明する（16万円＝約2倍より説明しやすい水準）。売上連動（歩合）は税務上の整合は取りやすいものの、毎月の請求事務・変動型契約の運用負担が大きく採らない＝実績の反映は年1回の固定額見直しで代替</li>
-    <li>契約書に賃料算定根拠（近傍相場＋民泊事業用の用途プレミアム）を明記し、顧問税理士の確認を取る。固定賃料のうち土地相当分を熊沢へ地代配分するかも併せて経理整理</li>
-  </ul>
-  </div>
+  <!-- ============ 6. 賃料提案 ============ -->
+  <section class="sec" id="s6">
+    <div class="sec-h"><span class="sec-no">SECTION 6</span><h2>賃料提案 — 完全固定12万円／月（議論の収斂）</h2><span class="tag">提案</span></div>
+    <div class="plans" style="margin-top:20px;">
+      <div class="plan dim rv">
+        <div class="pv">16<small>万円</small></div><div class="pt">当初案</div>
+        <div class="pm">イチテンゴ月次 <b class="neg">▲約8万円</b></div>
+        <ul><li>相場の約2倍の説明が必要</li><li>投資売却前提だが出口が成立していない（SECTION 3）</li></ul>
+      </div>
+      <div class="plan dim rv">
+        <div class="pv">9<small>万円</small>+連動</div><div class="pt">前回叩き台（40万円超の20%）</div>
+        <div class="pm">イチテンゴ月次 <b class="neg">▲約1万円</b></div>
+        <ul><li>固定が相場整合＝床クリア。歩合で実態も整合</li><li>毎月の請求・確認事務＋変動型契約の運用負担が大きい → <b>採らない</b></li></ul>
+      </div>
+      <div class="plan win rv">
+        <span class="pbdg">採用（現段階の最適解）</span>
+        <div class="pv" style="color:var(--gold-d);">12<small>万円</small></div><div class="pt">完全固定</div>
+        <div class="pm">イチテンゴ月次 <b class="neg">▲約4万円</b>（16万円比 月4万円の負担減）</div>
+        <ul><li>床クリア（低廉賃料の懸念なし）。約1.4倍＝民泊事業用転貸の根拠明記＋税理士確認</li><li>事務は通常の固定賃貸借のみ</li><li>ラ・カーサの回収 年<b class="num">144</b>万円（9万円案比 月+3万円）</li><li>実績の反映は<b>年1回の固定額見直し</b></li></ul>
+      </div>
+      <div class="plan dim rv">
+        <div class="pv">8<small>万円</small></div><div class="pt">相場水準</div>
+        <div class="pm">イチテンゴ月次 <b class="zero">±0万円</b></div>
+        <ul><li>相場レンジ内だが床ギリギリ</li><li>ラ・カーサ側の回収機構がない</li></ul>
+      </div>
+    </div>
+    <div class="note rv">運用：<b>年1回、実績を見て固定額を見直し</b>（歩合の代替・毎月の変動事務は発生させない。売り時の定点観測と同じタイミングで実施）／熊沢への委託費は実費ベースで別途見直し。参考：固定12万円の賃料収入は連結投下原価3,948万円に対し年144万円＝<b class="num">3.65</b>%（空き家＝0円＋維持費持ち出しとの比較で見る数字）。</div>
+  </section>
 
-  <h2>6. 賃料提案 — 完全固定12万円／月（議論の収斂）<span class="tag">提案</span></h2>
-  <div class="avoid">
-  <table>
-    <tr><th>案（議論の経緯順）</th><th>イチテンゴ月次<br><span class="small">（現状実績・光熱費別）</span></th><th>税務</th><th>実務・出口</th></tr>
-    <tr><td class="c">月額<span class="num">16</span>万円（当初）</td><td class="c">▲約<span class="num">8</span>万円</td><td class="small">相場の約2倍の説明が必要</td><td class="small">投資売却前提だが上記3のとおり出口が成立していない</td></tr>
-    <tr><td class="c">固定<span class="num">9</span>万円＋<br>売上連動<span class="small">（40万円超の20%・前回叩き台）</span></td><td class="c">▲約<span class="num">1</span>万円</td><td class="small">固定が相場整合＝床クリア。歩合で実態も整合</td><td class="small">毎月の売上連動の請求・確認事務＋変動型賃貸借契約の作成運用の負担が大きい → <b>採らない</b></td></tr>
-    <tr class="hl"><td class="c"><b>完全固定<span class="num">12</span>万円</b><br><span class="small">（現段階の最適解）</span></td><td class="c">▲約<span class="num">4</span>万円<br><span class="small">（基準16万円比では月4万円の負担減）</span></td><td class="small">床クリア（低廉賃料の懸念なし）。相場の約1.4倍＝民泊事業用転貸の算定根拠を明記し税理士確認（5章）</td><td class="small">事務は通常の固定賃貸借のみ。ラ・カーサの回収は年<span class="num">144</span>万円（9万円案比 月+3万円）。実績の反映は<b>年1回の固定額見直し</b>で代替</td></tr>
-    <tr><td class="c">月額<span class="num">8</span>万円</td><td class="c">±<span class="num">0</span>万円</td><td class="small">相場レンジ内だが床ギリギリ</td><td class="small">ラ・カーサ側の回収機構がない</td></tr>
-  </table>
-  <ul class="tight">
-    <li>運用：<b>年1回、実績を見て固定額を見直し</b>（歩合の代替・毎月の変動事務は発生させない。売り時の定点観測と同じタイミングで実施）／熊沢への委託費は実費ベースで別途見直し</li>
-    <li>参考：固定12万円の賃料収入は連結投下原価3,948万円に対し年<span class="num">144</span>万円＝<span class="num">3.65</span>%（空き家＝0円＋維持費持ち出しとの比較で見る数字）</li>
-  </ul>
-  </div>
-
-  <h2>7. 相談の場のアジェンダ（次のアクション）</h2>
-  <div class="avoid">
-  <ul class="tight">
-    <li>① 出口の本線を「実需売却」と決める（土地＝熊沢・建物＝ラ・カーサの同時売却前提）。運用は<b>基本5年＝2031年6月以降に売却判断</b>、年1回の定点観測で前倒し協議可、を確認</li>
-    <li>② 賃料：<b>完全固定12万円／月</b>（売上連動なし・年1回の固定額見直し）を審議し、金額と開始月を決定</li>
-    <li>③ 契約形態の切替（定期借家等・売却時解約条項）と賃料算定根拠（民泊事業用転貸・相場の約1.4倍）の明記 → 顧問税理士確認（地代配分含む）</li>
-    <li>④ 齋藤さん：粗利単価の乖離（実績1.2万円 vs 設計2.6万円/泊）の分解を持参（実勢単価・OTA手数料・清掃原価・割引率）。家賃が基準16万円→12万円となりイチテンゴ月次は▲約8万円→▲約4万円に改善する試算も共有</li>
-    <li>⑤ 熊沢への委託費は実費ベースで見直し（清掃バッファ日数の圧縮も含む）</li>
-    <li>⑥ 実需販売の要因検討：1年成約しなかった要因（価格・チャネル）を<b>相談の場で全員で検討</b>し、2031年の売却再起動に備える（周辺の成約事例＝実勢の確認は、年1回の定点観測の基準づくりとして先行実施）</li>
-  </ul>
-  </div>
+  <!-- ============ 7. アジェンダ ============ -->
+  <section class="sec" id="s7">
+    <div class="sec-h"><span class="sec-no">SECTION 7</span><h2>相談の場のアジェンダ（次のアクション）</h2></div>
+    <div class="card rv">
+      <ul class="agenda">
+        <li>出口の本線を「実需売却」と決める（土地＝熊沢・建物＝ラ・カーサの同時売却前提）。運用は<b>基本5年＝2031年6月以降に売却判断</b>、年1回の定点観測で前倒し協議可、を確認</li>
+        <li>賃料：<b>完全固定12万円／月</b>（売上連動なし・年1回の固定額見直し）を審議し、金額と開始月を決定</li>
+        <li>契約形態の切替（定期借家等・売却時解約条項）と賃料算定根拠（民泊事業用転貸・相場の約1.4倍）の明記 → 顧問税理士確認（地代配分含む）</li>
+        <li>齋藤さん：粗利単価の乖離（実績1.2万円 vs 設計2.6万円/泊）の分解を持参（実勢単価・OTA手数料・清掃原価・割引率）。家賃16万円→12万円でイチテンゴ月次▲約8万円→▲約4万円に改善する試算も共有</li>
+        <li>熊沢への委託費は実費ベースで見直し（清掃バッファ日数の圧縮も含む）</li>
+        <li>実需販売の要因検討：1年成約しなかった要因（価格・チャネル）を<b>相談の場で全員で検討</b>し、2031年の売却再起動に備える（周辺の成約事例＝実勢の確認は、年1回の定点観測の基準づくりとして先行実施）</li>
+      </ul>
+    </div>
+  </section>
 
   <footer>
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABFUAAAEvCAYAAACE4v7LAAAAAXNSR0IArs4c6QAAAIRlWElmTU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAACWAAAAAQAAAJYAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAABFWgAwAEAAAAAQAAAS8AAAAADG6llAAAAAlwSFlzAAAXEgAAFxIBZ5/SUgAAAVlpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IlhNUCBDb3JlIDYuMC4wIj4KICAgPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICAgICAgPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIKICAgICAgICAgICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iPgogICAgICAgICA8dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9uPgogICAgICA8L3JkZjpEZXNjcmlwdGlvbj4KICAgPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KGV7hBwAAQABJREFUeAHt3f2V2kjWx3HPc/b/ZSKYcgSjiWDkCMxEYDkCtyMwjqB7IwBH0EwEjSMwG0FrIjAbwTy/a8OYbiSQhF7q5Vvn3AX0Urr3U4UQajz74gUNAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAEEEEAAAQQQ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/OxC6F7Rx5esfMA8h6q/734fZEALQyBTmjbvbczsfdD3XPChP6vNPtQLhVP40Ox844ONjznYWNFOBb5okY/j5UNO81OuyZY4HdnyWSjsfc641c9bs7lVFAqn8KU5JeLDvPY1h5kvA+VRHvae93W8ps7r0aNx6iWVn3rpJc1O7OSRpVn6k6o3T15N88LGIVf8qnCKXNG2ldrB4vP+catHi77aTB1Znim3nYrv0zRly7Frt7lr8bvCKXJFKO0w72zu/VdRKjYKH1vuY1Ke5GTjZ2NJeyrg9NKCdipQapGFz80pOYtcYc3OsTNFZi8SaBvVaO/tv/aP9trXltK4tB2DnXawcaSdCuSni1iyF9jEJPFTTMVQCwJHAk0//OxDwD4MaAgg0E4g0+ZOYY+/HD2f6fkUbbM/6Gc92nt6uw97TkMAAQRCE7BzabZPOt8/Hs619tLW2TY+t1LJHcJunByeb/V8p6AhgAACUQhwUyWKYaQIBBBAwCsBp2wsrD2/8LdflLX9ImAX4P+zzvZts3+0i3JbR0MAAQRSFnAq3uLQnJ5YPG9dzr/P+7DXn58tLPXawhrn5e8O/C8CCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACCCCAAAIIIIAAAggggAACfgn8P7OinNjQY5pEAAAAAElFTkSuQmCC" alt="la CASA">
+    <div class="fnote">CONFIDENTIAL — 1.5 HOLDINGS INTERNAL USE ONLY</div>
   </footer>
 
-</div>
+</div><!-- /wrap -->
+
+<script>
+/* ===== reveal ===== */
+(function(){
+  if(!window.IntersectionObserver){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+
+/* ===== カウンター ===== */
+(function(){
+  function run(el){
+    var v=parseInt(el.dataset.v,10),t0=null,D=900;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/D,1);p=1-Math.pow(1-p,3);
+      el.textContent=Math.round(v*p).toLocaleString('ja-JP');
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  if(!window.IntersectionObserver){document.querySelectorAll('.cnt').forEach(function(el){el.textContent=parseInt(el.dataset.v,10).toLocaleString('ja-JP');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
+  document.querySelectorAll('.cnt').forEach(function(el){io.observe(el);});
+})();
+
+/* ===== 売り時チャート ===== */
+(function(){
+  var YEARS=['今売却','1年後','2年後','3年後','4年後','5年後'];
+  var SUB=['2026','','','','','2031'];
+  var SERIES=[
+    {name:'好転',color:'#2e5fa8',shape:'circle',note:'相場+1%/年・民泊改善 月+10万',data:[3750,3908,4065,4224,4382,4541],diff:'+791'},
+    {name:'中位',color:'#9a7626',shape:'square',note:'相場±0・現状 月+5万',data:[3750,3810,3870,3930,3990,4050],diff:'+300'},
+    {name:'厳しめ',color:'#b0475a',shape:'triangle',note:'相場▲2%/年・現状 月+5万',data:[3750,3735,3722,3709,3699,3690],diff:'▲60'}
+  ];
+  var RECOV=3948;
+  var W=760,H=340,L=64,R=88,T=18,B=44,pw=W-L-R,ph=H-T-B,lo=3400,hi=4700;
+  function X(i){return L+pw*i/5;}
+  function Y(v){return T+ph*(hi-v)/(hi-lo);}
+  var svg=document.getElementById('sellChart');
+  var NS='http://www.w3.org/2000/svg';
+  function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e;}
+  /* grid + y labels */
+  [3400,3700,4000,4300,4600].forEach(function(v){
+    mk('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#ece6d6','stroke-width':1});
+    mk('text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:'#8a8578','font-family':'Montserrat,sans-serif'}).textContent=v.toLocaleString();
+  });
+  /* 回収ライン */
+  mk('line',{x1:L,y1:Y(RECOV),x2:W-R,y2:Y(RECOV),stroke:'#1a1a1a','stroke-width':1.6,'stroke-dasharray':'7 5'});
+  var rt=mk('text',{x:W-R-4,y:Y(RECOV)+16,'text-anchor':'end','font-size':11.5,fill:'#1a1a1a','font-weight':700});
+  rt.textContent='回収ライン＝連結原価 3,948';
+  /* x labels */
+  YEARS.forEach(function(y,i){
+    mk('text',{x:X(i),y:H-24,'text-anchor':'middle','font-size':12,fill:'#333'}).textContent=y;
+    if(SUB[i])mk('text',{x:X(i),y:H-9,'text-anchor':'middle','font-size':10.5,fill:'#8a8578','font-family':'Montserrat,sans-serif'}).textContent=SUB[i];
+  });
+  /* series */
+  SERIES.forEach(function(s){
+    var pts=s.data.map(function(v,i){return X(i)+','+Y(v);}).join(' ');
+    mk('polyline',{points:pts,fill:'none',stroke:s.color,'stroke-width':2.2});
+    s.data.forEach(function(v,i){
+      var x=X(i),y=Y(v);
+      if(s.shape==='circle')mk('circle',{cx:x,cy:y,r:4.5,fill:s.color,stroke:'#fff','stroke-width':1.5});
+      else if(s.shape==='square')mk('rect',{x:x-4.5,y:y-4.5,width:9,height:9,fill:s.color,stroke:'#fff','stroke-width':1.5});
+      else mk('polygon',{points:(x)+','+(y-5.5)+' '+(x+5.5)+','+(y+4.5)+' '+(x-5.5)+','+(y+4.5),fill:s.color,stroke:'#fff','stroke-width':1.5});
+    });
+    var last=s.data[5];
+    var el=mk('text',{x:X(5)+10,y:Y(last)+4,'font-size':12.5,fill:s.color,'font-weight':700,'font-family':'Montserrat,"Noto Sans JP",sans-serif'});
+    el.textContent=last.toLocaleString();
+    var el2=mk('text',{x:X(5)+10,y:Y(last)+18,'font-size':10,fill:'#6b6555'});
+    el2.textContent='('+s.diff+')';
+  });
+  mk('text',{x:X(0)-4,y:Y(3750)+22,'font-size':12,fill:'#1a1a1a','font-weight':700,'font-family':'Montserrat,sans-serif','text-anchor':'start'}).textContent='3,750';
+  /* legend */
+  var lg=document.getElementById('legend');
+  SERIES.forEach(function(s){
+    var d=document.createElement('span');d.className='li';
+    var sh=s.shape==='circle'?'●':(s.shape==='square'?'■':'▲');
+    d.innerHTML='<span style="color:'+s.color+';font-size:14px;">'+sh+'</span>'+s.name+'<small>（'+s.note+'）</small>';
+    lg.appendChild(d);
+  });
+  /* hover */
+  var guide=mk('line',{x1:0,y1:T,x2:0,y2:T+ph,stroke:'#c19534','stroke-width':1.2,'stroke-dasharray':'4 3',opacity:0});
+  var tip=document.getElementById('ctip'),host=svg.parentElement;
+  function show(ev){
+    var r=svg.getBoundingClientRect();
+    var cx=(ev.touches?ev.touches[0].clientX:ev.clientX);
+    var mx=(cx-r.left)*(W/r.width);
+    var i=Math.round((mx-L)/(pw/5));
+    if(i<0||i>5){hide();return;}
+    var gx=X(i);
+    guide.setAttribute('x1',gx);guide.setAttribute('x2',gx);guide.setAttribute('opacity',1);
+    var html='<div class="ty">'+YEARS[i]+(SUB[i]?'（'+SUB[i]+'）':'')+'</div>';
+    SERIES.forEach(function(s){
+      var v=s.data[i];
+      html+='<div class="tr2"><span><span class="dot" style="background:'+s.color+';"></span>'+s.name+'</span><b class="num">'+v.toLocaleString()+'万円</b></div>';
+    });
+    html+='<div class="tr2" style="border-top:1px solid var(--line);margin-top:3px;padding-top:2px;"><span>回収ライン</span><b class="num">3,948万円</b></div>';
+    tip.innerHTML=html;tip.style.display='block';
+    var hr=host.getBoundingClientRect();
+    var px=gx*(r.width/W)+(r.left-hr.left);
+    var tw=tip.offsetWidth;
+    tip.style.left=Math.min(Math.max(px+14,0),hr.width-tw-4)+'px';
+    tip.style.top='30px';
+  }
+  function hide(){guide.setAttribute('opacity',0);tip.style.display='none';}
+  svg.addEventListener('mousemove',show);
+  svg.addEventListener('mouseleave',hide);
+  svg.addEventListener('touchstart',show,{passive:true});
+  svg.addEventListener('touchmove',show,{passive:true});
+})();
+</script>
 <!-- lacasa-close-button:v1 自動挿入: 案件一覧(#lcback)から開いた制作物を閉じて一覧に戻る -->
 <style>#lcCloseBtn{display:none}@media print{#lcCloseBtn{display:none!important}}</style>
 <button type="button" id="lcCloseBtn" aria-label="このタブを閉じて一覧に戻る" title="閉じて一覧に戻る"
