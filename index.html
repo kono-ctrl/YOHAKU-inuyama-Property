@@ -277,12 +277,12 @@ footer .fnote{font-size:11px;color:var(--mut);margin-top:8px;letter-spacing:.15e
 
   <!-- ============ KPI ============ -->
   <div class="kpis rv">
-    <div class="kpi"><div class="kt">連結投下原価</div><div class="kv"><span class="cnt" data-v="3948">0</span><small>万円</small></div><div class="ks">建物3,048＋土地900</div></div>
-    <div class="kpi"><div class="kt">実需販売価格（広告）</div><div class="kv"><span class="cnt" data-v="5189">0</span><small>万円</small></div><div class="ks">値引後5,079万円</div></div>
+    <div class="kpi"><div class="kt">連結投下原価</div><div class="kv"><span class="cnt" data-v="3948">3,948</span><small>万円</small></div><div class="ks">建物3,048＋土地900</div></div>
+    <div class="kpi"><div class="kt">実需販売価格（広告）</div><div class="kv"><span class="cnt" data-v="5189">5,189</span><small>万円</small></div><div class="ks">値引後5,079万円</div></div>
     <div class="kpi"><div class="kt">周辺売出帯</div><div class="kv"><small>3,500〜</small>4,000<small>万円</small></div><div class="ks">売出ベース・成約実勢は要確認</div></div>
-    <div class="kpi"><div class="kt">稼働実績（1ヶ月目）</div><div class="kv blue"><span class="cnt" data-v="30">0</span><small>%</small></div><div class="ks">9泊／月・粗利10〜11万円</div></div>
-    <div class="kpi"><div class="kt">推奨賃料</div><div class="kv gold"><span class="cnt" data-v="12">0</span><small>万円/月</small></div><div class="ks">完全固定・年1回見直し</div></div>
-    <div class="kpi"><div class="kt">売却判断</div><div class="kv"><span class="cnt" data-v="2031" data-plain="1">0</span><small>年6月〜</small></div><div class="ks">基本5年運用ののち</div></div>
+    <div class="kpi"><div class="kt">稼働実績（1ヶ月目）</div><div class="kv blue"><span class="cnt" data-v="30">30</span><small>%</small></div><div class="ks">9泊／月・粗利10〜11万円</div></div>
+    <div class="kpi"><div class="kt">推奨賃料</div><div class="kv gold"><span class="cnt" data-v="12">12</span><small>万円/月</small></div><div class="ks">完全固定・年1回見直し</div></div>
+    <div class="kpi"><div class="kt">売却判断</div><div class="kv"><span class="cnt" data-v="2031" data-plain="1">2031</span><small>年6月〜</small></div><div class="ks">基本5年運用ののち</div></div>
   </div>
 
   <!-- ============ 0. 座組 ============ -->
@@ -670,6 +670,13 @@ footer .fnote{font-size:11px;color:var(--mut);margin-top:8px;letter-spacing:.15e
   if(!window.IntersectionObserver){document.querySelectorAll('.cnt').forEach(function(el){var n=parseInt(el.dataset.v,10);el.textContent=el.dataset.plain?String(n):n.toLocaleString('ja-JP');});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
   document.querySelectorAll('.cnt').forEach(function(el){io.observe(el);});
+})();
+
+/* ===== 印刷・PDF時はカウンターを最終値で確定 ===== */
+(function(){
+  function fin(){document.querySelectorAll('.cnt').forEach(function(el){var n=parseInt(el.dataset.v,10);el.textContent=el.dataset.plain?String(n):n.toLocaleString('ja-JP');});}
+  window.addEventListener('beforeprint',fin);
+  if(window.matchMedia){var mq=window.matchMedia('print');if(mq.matches)fin();if(mq.addEventListener){mq.addEventListener('change',function(e){if(e.matches)fin();});}}
 })();
 
 /* ===== 売り時チャート ===== */
